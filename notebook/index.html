@@ -18,6 +18,17 @@
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preload" href="../assets/fonts/inter-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/notebook/nb.css">
+<!-- Meta Pixel (Cobaia - Pixel) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1509154124453915');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1509154124453915&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -312,7 +323,10 @@
 
   document.querySelectorAll('[data-checkout]').forEach(function(a){
     var u = CHECKOUT[a.getAttribute('data-checkout')];
-    if (u) { a.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'src=notebook'; a.rel = 'noopener'; }
+    if (u) {
+      a.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'src=notebook' + (location.search ? '&' + location.search.slice(1) : ''); a.rel = 'noopener';
+      a.addEventListener('click', function(){ if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'notebook-' + a.getAttribute('data-checkout'), currency: 'BRL' }); });
+    }
     else { a.setAttribute('aria-disabled','true'); a.addEventListener('click',function(e){e.preventDefault();a.textContent='Checkout abre em instantes';}); }
   });
 
