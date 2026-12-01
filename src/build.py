@@ -42,6 +42,8 @@ DIAS = [
          desc="O guia gratuito do Anti-Robô: o pedido que levanta os padrões de texto de IA, a skill que guarda as regras e os pedidos prontos pra escrever como gente."),
     dict(n=14, slug="planilha", kw="PLANILHA", curto="O Claude mostrou pra onde vai o salário",
          desc="O pedido exato pra transformar a fatura do cartão numa planilha com gastos por categoria, plano pra sair das dívidas, reserva de emergência e as assinaturas esquecidas."),
+    dict(n=17, slug="vaga", kw="VAGA", curto="O Claude se candidata às vagas por você",
+         desc="Os dois pedidos prontos pra ligar o Indeed e o Chrome ao Claude, achar as vagas dos últimos 7 dias e montar cada candidatura sob medida na fórmula XYZ do Google."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)
