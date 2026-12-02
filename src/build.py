@@ -17,6 +17,8 @@ REDES = [
 ]
 
 # n, slug, palavra-chave, título curto (cards), título da página, frase de abertura, resumo (meta description)
+NUVEM_TOPO = '<a class="ghbtn" style="margin:18px 0 6px" href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg><span>Acesse o repositório já</span></a><p class="ghnote" style="text-align:left;margin:0 0 14px">público · gratuito · licença MIT</p>'
+
 DIAS = [
     dict(n=1, slug="dia-01", kw=None, curto="Ninguém editou esse vídeo",
          desc="Como o Claude editou um vídeo inteiro a partir de um áudio cru: cortes, cenas, legenda, música e efeitos."),
@@ -44,7 +46,7 @@ DIAS = [
          desc="O pedido exato pra transformar a fatura do cartão numa planilha com gastos por categoria, plano pra sair das dívidas, reserva de emergência e as assinaturas esquecidas."),
     dict(n=17, slug="vaga", kw="VAGA", curto="O Claude se candidata às vagas por você",
          desc="Os dois pedidos prontos pra ligar o Indeed e o Chrome ao Claude, achar as vagas dos últimos 7 dias e montar cada candidatura sob medida na fórmula XYZ do Google."),
-    dict(n=18, slug="nuvem", kw="NUVEM", curto="O Claude matou o iCloud e o Drive",
+    dict(n=18, slug="nuvem", kw="NUVEM", topo=NUVEM_TOPO, curto="O Claude matou o iCloud e o Drive",
          desc="A Nuvem Cobaia: sua nuvem de fotos e vídeos num notebook velho, com o formato .cobaia, os números medidos de cada modo e a instalação em 4 comandos."),
 ]
 TOTAL = 30
@@ -154,6 +156,7 @@ def hero(d, depth, kicker, h1, lede, meta):
     <div><span class="badge">DIA {d["n"]:02d}/30</span>{kw}</div>
     <p class="kick">{kicker}</p>
     <h1>{h1}</h1>
+    {d.get("topo", "")}
     <p class="lede">{lede}</p>
     <div class="meta">{"".join(f"<span>{m}</span>" for m in meta)}</div>
   </div>
