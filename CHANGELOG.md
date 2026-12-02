@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-02
+- WhatsApp do suporte trocado do número pessoal do Luis pelo comercial, +55 (31) 9 9755-7186 (`WHATSAPP_SUPORTE=5531997557186` na Vercel, produção e prévia). O número não fica escrito em nenhum arquivo do site: área do comprador, página de obrigado e e-mail de acesso leem essa variável. Este deploy aplica o valor novo.
 - Guia do notebook, passo "Vídeo, som, bluetooth e touchpad" (as duas trilhas): o Som agora instala `firmware-sof-signed` e `alsa-ucm-conf` junto com o `pavucontrol` e reinicia, depois mostra o perfil analógico na aba Configuração, Alto-falantes sem mudo em Dispositivos de saída e `aplay -l` se continuar mudo. Socorro "Sem som" igual. Veio da dúvida de um comprador com notebook InnJoo (Celeron) no Debian 13.
 
 ## 2026-11-26
