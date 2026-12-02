@@ -13,4 +13,4 @@ Publicação: Workers Builds do Cloudflare, a cada push na branch ligada ao Work
 
 Testar no computador: `npx wrangler@4 dev --port 8798` e abrir `http://127.0.0.1:8798/30-dias/`.
 
-Branch de produção: `main` (trocada em 02/12/2026, depois de juntar a kivilz na main). O comando de deploy é `test -f cloudflare/site.mjs && npx wrangler deploy`.
+Branch de produção na Cloudflare: `claude/project-thread-kivilz` (o painel não aceitou trocar para `main`). Depois de cada push na `main`, rode `git push origin main:claude/project-thread-kivilz` para publicar no cobaia.dev.br. O comando de deploy é `test -f cloudflare/site.mjs && npx wrangler deploy`.
