@@ -15,6 +15,7 @@ const items = [
   ['dia12', 'DIA 12/30', 'O CLAUDE CODE EM <span>352 IAs</span>', 'CLAUDE'],
   ['dia13', 'DIA 13/30', 'O CLAUDE SEM <span>CARA DE ROBÔ</span>', 'HUMANO'],
   ['dia14', 'DIA 14/30', 'SEU SALÁRIO SOME. <span>ONDE?</span>', 'PLANILHA'],
+  ['dia16', 'DIA 16/30', 'LENDAS DO MARKETING <span>NA SUA EMPRESA</span>', 'VENDAS'],
   ['dia17', 'DIA 17/30', 'O CLAUDE ACHA AS VAGAS E <span>SE CANDIDATA</span>', 'VAGA'],
   ['dia18', 'DIA 18/30', 'A SUA NUVEM DE FOTOS NO <span>NOTEBOOK VELHO</span>', 'NUVEM'],
   ['hub', 'PROJETO 30 DIAS', '30 DIAS, <span>30 EXPERIMENTOS</span> COM CLAUDE', null],

@@ -44,6 +44,8 @@ DIAS = [
          desc="O guia gratuito do Anti-Robô: o pedido que levanta os padrões de texto de IA, a skill que guarda as regras e os pedidos prontos pra escrever como gente."),
     dict(n=14, slug="planilha", kw="PLANILHA", curto="O Claude mostrou pra onde vai o salário",
          desc="O pedido exato pra transformar a fatura do cartão numa planilha com gastos por categoria, plano pra sair das dívidas, reserva de emergência e as assinaturas esquecidas."),
+    dict(n=16, slug="vendas", kw="VENDAS", curto="Uma equipe de marketing inteira no Claude",
+         desc="O passo a passo gratuito pra instalar 53 especialistas de marketing no Claude, montar o perfil da sua empresa e chamar o conselho com Ogilvy, Hormozi e Seth Godin."),
     dict(n=17, slug="vaga", kw="VAGA", curto="O Claude se candidata às vagas por você",
          desc="Os dois pedidos prontos pra ligar o Indeed e o Chrome ao Claude, achar as vagas dos últimos 7 dias e montar cada candidatura sob medida na fórmula XYZ do Google."),
     dict(n=18, slug="nuvem", kw="NUVEM", topo=NUVEM_TOPO, curto="O Claude matou o iCloud e o Drive",
