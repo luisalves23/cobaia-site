@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-02
+- Guia do notebook, passo "Vídeo, som, bluetooth e touchpad" (as duas trilhas): o Som agora instala `firmware-sof-signed` e `alsa-ucm-conf` junto com o `pavucontrol` e reinicia, depois mostra o perfil analógico na aba Configuração, Alto-falantes sem mudo em Dispositivos de saída e `aplay -l` se continuar mudo. Socorro "Sem som" igual. Veio da dúvida de um comprador com notebook InnJoo (Celeron) no Debian 13.
+
 ## 2026-11-26
 - Landing pages do tablet (`/tablet/`) e do GTA (`/gta/`) refeitas no molde da do notebook: mesmo `nb.css` + `assets/lp/tema.css` (cor por página: tablet azul, GTA pôr do sol) e `assets/lp/molde.js` (checkout, vídeos que tocam ao aparecer, botão fixo no celular). Mesmos preços e links de checkout. Tablet sem a contagem de entrega que mudava sozinha e sem o vídeo do notebook no topo (agora o reel do Dia 08). Selo da garantia corrigido no celular.
 
