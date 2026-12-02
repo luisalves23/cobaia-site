@@ -316,9 +316,16 @@ sudo systemctl restart NetworkManager</pre>
 nvidia-detect</pre>
 <p>Na NVIDIA, só instale o pacote que o <code>nvidia-detect</code> indicar. Se ele disser que a placa não é suportada, fique com o driver livre que já vem no sistema: ele funciona.</p>
 <h2>Som</h2>
-<p>O Debian 13 já usa o PipeWire. Se o som não sair, instale o controle de volume completo e confira se a saída certa está escolhida e sem mudo:</p>
-<pre data-t="Controle de volume">sudo apt install -y pavucontrol
-pavucontrol</pre>
+<p>O Debian 13 já usa o PipeWire. Muitos notebooks com Intel (Celeron, Pentium e os mais novos) só soltam som com o firmware de áudio da Intel. Instale ele junto com o controle de volume completo e reinicie:</p>
+<pre data-t="Firmware de som e controle de volume">sudo apt install -y firmware-sof-signed alsa-ucm-conf pavucontrol
+sudo reboot</pre>
+<p>Quando ligar, abra o controle de volume:</p>
+<pre data-t="Abrir o controle de volume">pavucontrol</pre>
+<ol>
+<li>Aba <b>Configuração</b>: escolha um perfil de saída <b>analógica</b> (ex.: "Estéreo analógico").</li>
+<li>Aba <b>Dispositivos de saída</b>: confira se está em <b>Alto-falantes</b> e sem mudo.</li>
+</ol>
+<div class="box dica"><p>Ainda sem som? Rode <code>aplay -l</code> e, se comprou com suporte, me mande a foto do resultado.</p></div>
 <h2>Bluetooth</h2>
 <div class="only leve"><pre data-t="Bluetooth (trilha leve)">sudo apt install -y bluez blueman
 sudo systemctl enable --now bluetooth</pre></div>
@@ -913,7 +920,7 @@ htop</pre>
 <h3>3. Sem Wi-Fi</h3>
 <p>Ligue a internet por cabo ou pelo celular no USB e siga a <a href="#wifi">Fase 3, passo 4</a> com a marca da sua placa.</p>
 <h3>4. Sem som</h3>
-<p>Abra <code>pavucontrol</code>, aba <b>Configuração</b>, e escolha um perfil "Estéreo analógico". Depois aba <b>Dispositivos de saída</b>: tire o mudo. Ainda nada? <code>sudo apt install -y firmware-sof-signed</code> e reinicie.</p>
+<p>Abra <code>pavucontrol</code>, aba <b>Configuração</b>, e escolha um perfil "Estéreo analógico". Depois aba <b>Dispositivos de saída</b>: tire o mudo. Ainda nada? <code>sudo apt install -y firmware-sof-signed alsa-ucm-conf</code> e reinicie. Se continuar mudo, rode <code>aplay -l</code> e mande a foto do resultado.</p>
 <h3>5. "E: Não foi possível obter trava" ou "dpkg was interrupted"</h3>
 <p>Outra instalação está rodando (espere 5 minutos) ou foi interrompida. Rode:</p>
 <pre data-t="Destravar o instalador">sudo dpkg --configure -a
