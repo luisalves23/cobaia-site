@@ -1,0 +1,148 @@
+{"titulo": "A sua nuvem de fotos num notebook velho", "kicker": "o guia gratuito da NUVEM", "h1": "A sua <em>nuvem de fotos</em> num notebook velho, sem mensalidade", "lede": "A Nuvem Cobaia guarda as suas fotos e vídeos no seu notebook velho e você abre pelo celular. Ela tem um formato de compressão próprio, o <b>.cobaia</b>, e dois modos: um que devolve o original idêntico e um que guarda o menor arquivo possível. Aqui está <b>o que é, os números medidos e a instalação em 4 comandos</b>.", "meta": ["leitura de 5 min", "código aberto (MIT)", "Debian 13 ou Ubuntu 24.04"]}
+---
+<style>
+.tbl2{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}
+.tbl2 th,.tbl2 td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl2 th{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tbl2 td:first-child{font-weight:700}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ghbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;padding:22px 24px 18px;border-radius:22px;background:var(--red);color:#0c0c0c;font-family:var(--f-display);font-size:clamp(24px,5.5vw,38px);letter-spacing:.02em;text-decoration:none;text-align:center;box-shadow:0 0 34px rgba(255,45,45,.4);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.ghbtn:hover{transform:scale(1.02)}
+.ghbtn svg{width:1.1em;height:1.1em;flex:none;margin-top:-4px}
+.ghnote{text-align:center;color:var(--dim);font-size:14px;margin:12px 0 0}
+</style>
+
+<section aria-labelledby="t0">
+  <div class="read">
+    <p class="eyebrow">o código</p>
+    <h2 id="t0" class="rv">Tudo no <em>GitHub</em>, de graça</h2>
+    <a class="ghbtn rv" href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg><span>Acessar o repositório no GitHub</span></a>
+    <p class="ghnote">github.com/luisalves23/nuvem-cobaia · público · licença MIT</p>
+  </div>
+</section>
+
+<section aria-labelledby="t1">
+  <p class="eyebrow">em 30 segundos</p>
+  <h2 id="t1">O resumo</h2>
+  <div class="tldr">
+    <div class="glass rv"><span class="ic">01</span><p>As fotos e os vídeos ficam <b>no seu notebook</b>. Você abre pelo celular, envia e escolhe como guardar. Funciona <b>sem internet</b>, na rede de casa.</p></div>
+    <div class="glass rv rv-d1"><span class="ic">02</span><p>No modo <b>100% fiel</b>, o arquivo volta <b>idêntico ao original</b>: mesmo tamanho, mesmos bytes, mesmo SHA-256.</p></div>
+    <div class="glass rv rv-d2"><span class="ic">03</span><p>No modo <b>Máximo</b>, a foto fica ~97% menor e o vídeo ~85% menor, com perda de até 30% da qualidade.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t2">
+  <div class="read">
+    <p class="eyebrow">os dois modos</p>
+    <h2 id="t2" class="rv">Quanto cada modo <em>economiza</em></h2>
+    <p class="rv">Os números foram medidos em arquivos reais de celular.</p>
+    <div class="tblw rv"><table class="tbl2"><thead><tr><th>Modo</th><th>O que faz</th><th>Quanto economiza</th></tr></thead><tbody>
+      <tr><td>100% fiel</td><td>Guarda sem perder nenhum bit. Ao baixar, volta o original idêntico.</td><td>Fotos JPEG de câmera: <b>~21%</b> menores. Fotos do WhatsApp: <b>~23%</b>. Prints PNG: <b>até 55%</b>. Arquivo repetido: <b>100%</b>.</td></tr>
+      <tr><td>Máximo</td><td>O menor arquivo, com perda de até ~30% da qualidade (nota VMAF ≈ 70).</td><td>Fotos: <b>~97%</b> menores. Vídeos: <b>~85%</b> menores.</td></tr>
+    </tbody></table></div>
+    <h3 class="rv">A simulação</h3>
+    <p class="rv">Numa simulação no modo Máximo, uma biblioteca de <b>114,75 GB</b> cabe em <b>14,8 GB</b>: <b>7,75 vezes</b> menor.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t3">
+  <div class="read">
+    <p class="eyebrow">o passo a passo</p>
+    <h2 id="t3" class="rv">Instale em <em>4 comandos</em></h2>
+    <p class="rv">Num notebook de 64 bits (x86_64 ou ARM64) com Debian 13 ou Ubuntu 24.04, 2 GB de RAM ou mais (testado para 4 GB) e Wi-Fi ou cabo. Abra o terminal e rode:</p>
+    <div class="prompt glass rv fan"><div class="prompt-h"><span><span class="t">Terminal</span> · copiar e colar</span><button class="copy" type="button" data-copy="c1">Copiar</button></div><pre id="c1">sudo apt install -y git
+git clone https://github.com/luisalves23/nuvem-cobaia.git
+cd nuvem-cobaia
+sudo ./instalar.sh</pre></div>
+    <div class="steps">
+      <div class="step rv"><span class="n">1</span><div><h3>O instalador mostra o endereço e um QR code</h3><p>No fim da instalação, aparece o endereço da sua nuvem e um QR code.</p></div></div>
+      <div class="step rv"><span class="n">2</span><div><h3>Aponte a câmera do celular</h3><p>Abra o endereço e, na primeira vez, crie a sua conta.</p></div></div>
+      <div class="step rv"><span class="n">3</span><div><h3>Pronto</h3><p>O serviço liga sozinho junto com o notebook. Para atualizar, rode <b>sudo ./atualizar.sh</b> (fotos, vídeos e contas ficam). Para remover, <b>sudo ./desinstalar.sh</b>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t4">
+  <div class="read">
+    <p class="eyebrow">no celular</p>
+    <h2 id="t4" class="rv">Use como <em>app</em></h2>
+    <ul class="okl rv">
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>iPhone (Safari)</b>: Compartilhar → <b>Adicionar à Tela de Início</b>.</div></li>
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>Android (Chrome)</b>: menu → <b>Instalar app</b>.</div></li>
+    </ul>
+    <p class="rv">Pra instalar como app de verdade (PWA completo), o endereço precisa ser HTTPS. Veja "Acessar fora de casa" mais abaixo.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t5">
+  <div class="read">
+    <p class="eyebrow">o que você ganha</p>
+    <h2 id="t5" class="rv">O que dá <em>pra fazer</em></h2>
+    <ol class="guide">
+      <li class="glass rv"><span class="gn">1</span><div><b>Galeria no estilo do app Fotos</b><span class="d">Miniaturas por mês, foto em tela cheia com zoom e vídeo no player.</span></div></li>
+      <li class="glass rv rv-d1"><span class="gn">2</span><div><b>Envio que continua de onde parou</b><span class="d">Se o Wi-Fi cair, o envio retoma. Dá pra mandar vários arquivos de uma vez.</span></div></li>
+      <li class="glass rv rv-d2"><span class="gn">3</span><div><b>Painel de economia</b><span class="d">Quanto você já economizou, quanto o disco do notebook tem livre e a fila de compactação.</span></div></li>
+      <li class="glass rv"><span class="gn">4</span><div><b>Conferido bit a bit</b><span class="d">Cada foto mostra original × guardado, o método usado e o SHA-256. Ao baixar o original, o celular recalcula o SHA-256 e confirma "Idêntico ao original".</span></div></li>
+      <li class="glass rv rv-d1"><span class="gn">5</span><div><b>Duplicatas de graça</b><span class="d">Se você enviar a mesma foto duas vezes, a segunda vira só um endereço e ocupa 0 bytes.</span></div></li>
+      <li class="glass rv rv-d2"><span class="gn">6</span><div><b>Várias pessoas</b><span class="d">Quem administra cria contas, e cada pessoa vê só os próprios arquivos.</span></div></li>
+    </ol>
+    <h3 class="rv">Do pendrive ou do PC, no terminal do notebook</h3>
+    <div class="prompt glass rv"><div class="prompt-h"><span><span class="t">Importar e exportar</span></span><button class="copy" type="button" data-copy="c2">Copiar</button></div><pre id="c2">nuvem-cobaia importar /media/pendrive/fotos --usuario luis
+nuvem-cobaia importar /media/pendrive/videos --usuario luis --modo maximo
+nuvem-cobaia exportar /media/pendrive/backup --usuario luis
+nuvem-cobaia endereco
+nuvem-cobaia senha luis</pre></div>
+    <p class="rv">Em ordem: manda tudo para a nuvem (modo fiel), manda vídeos no modo máximo, devolve os originais idênticos, mostra o endereço para o celular e troca a senha. Troque <b>luis</b> pelo nome da sua conta.</p>
+    <h3 class="rv">O compactador avulso</h3>
+    <p class="rv">Dá pra usar o formato <b>.cobaia</b> em qualquer pasta, sem a nuvem:</p>
+    <div class="prompt glass rv"><div class="prompt-h"><span><span class="t">Compactador</span></span><button class="copy" type="button" data-copy="c3">Copiar</button></div><pre id="c3">cobaia testar ~/Imagens
+cobaia compactar foto.jpg
+cobaia extrair foto.jpg.cobaia
+cobaia compactar --maximo video.mov</pre></div>
+    <p class="rv"><b>testar</b> mostra quanto o .cobaia economizaria, conferindo cada arquivo. <b>compactar</b> cria o <b>foto.jpg.cobaia</b>. <b>extrair</b> devolve a foto original idêntica. <b>--maximo</b> cria a versão máxima.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t6">
+  <div class="read">
+    <p class="eyebrow">como funciona</p>
+    <h2 id="t6" class="rv">Como o .cobaia compacta <em>sem perder nada</em></h2>
+    <p class="rv">Foto JPEG já vem comprimida, então compactadores comuns (zip, 7z) quase não diminuem: em fotos de celular, o zstd e o xz tiram ~1%.</p>
+    <p class="rv">O .cobaia não mexe nos pixels. Ele <b>desmonta o JPEG</b> até os números que o JPEG guarda e <b>prevê cada número pelos vizinhos</b>. Só a surpresa (o que a previsão errou) é gravada, com um codificador aritmético que gasta menos bits quanto mais certa a previsão.</p>
+    <p class="rv">Na volta, ele refaz cada byte do JPEG original. Antes de apagar o arquivo enviado, a nuvem desempacota e compara o SHA-256. Se não bater, guarda de outro jeito.</p>
+    <div class="tblw rv"><table class="tbl2"><thead><tr><th>Tipo</th><th>Como</th></tr></thead><tbody>
+      <tr><td>JPEG de câmera</td><td>Coeficientes + modelo de contexto (estilo Lepton/JPEG XL, com previsão pela borda).</td></tr>
+      <tr><td>JPEG progressivo (WhatsApp, web)</td><td>O mesmo, e as passadas do JPEG são refeitas na volta.</td></tr>
+      <tr><td>PNG (prints)</td><td>Guarda os pixels em WebP sem perda e refaz o zlib idêntico.</td></tr>
+      <tr><td>HEIC e vídeos</td><td>Guardados como estão.</td></tr>
+      <tr><td>Arquivo repetido</td><td>Só o endereço do primeiro.</td></tr>
+    </tbody></table></div>
+    <p class="rv">O modo Máximo usa AVIF para fotos e H.265 para vídeos, que tocam no iPhone e no Android.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t7">
+  <div class="read">
+    <p class="eyebrow">os limites</p>
+    <h2 id="t7" class="rv">O que ela <em>não faz</em></h2>
+    <ol class="guide">
+      <li class="glass rv"><span class="gn">1</span><div><b>Vídeo e HEIC no modo fiel: ~0%</b><span class="d">O ganho sem perda está nas fotos JPEG e PNG. Vídeo e HEIC já vêm comprimidos no limite.</span></div></li>
+      <li class="glass rv rv-d1"><span class="gn">2</span><div><b>No modo Máximo, o original não é guardado</b><span class="d">O arquivo perde até 30% da qualidade. Use o modo fiel pro que você não pode perder.</span></div></li>
+      <li class="glass rv rv-d2"><span class="gn">3</span><div><b>Converter vídeo no Máximo pesa num notebook velho</b><span class="d">Pode levar alguns minutos por minuto de vídeo. Roda em segundo plano, e o resto continua funcionando.</span></div></li>
+      <li class="glass rv"><span class="gn">4</span><div><b>PNG de alguns programas</b><span class="d">Prints do Chrome, por exemplo, usam um compressor que não dá pra refazer idêntico. Esses ficam com ~1–2%.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="t8">
+  <div class="read">
+    <p class="eyebrow">opcional</p>
+    <h2 id="t8" class="rv">Acessar <em>fora de casa</em></h2>
+    <p class="rv">Use um túnel com HTTPS, sem abrir porta no roteador:</p>
+    <ul class="okl rv">
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>Tailscale</b> (o mais simples): instale no notebook e no celular, entre na mesma conta e acesse <b>http://NOME-DO-NOTEBOOK:8064</b>.</div></li>
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>Cloudflare Tunnel</b> (endereço público com HTTPS): rode <b>cloudflared tunnel --url http://localhost:8064</b>. Pra um endereço fixo, crie o túnel na sua conta Cloudflare e proteja com Cloudflare Access.</div></li>
+    </ul>
+    <a class="ghbtn rv" style="margin-top:26px" href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg><span>Acessar o repositório no GitHub</span></a>
+  </div>
+</section>

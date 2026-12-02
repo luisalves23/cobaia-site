@@ -44,6 +44,8 @@ DIAS = [
          desc="O pedido exato pra transformar a fatura do cartão numa planilha com gastos por categoria, plano pra sair das dívidas, reserva de emergência e as assinaturas esquecidas."),
     dict(n=17, slug="vaga", kw="VAGA", curto="O Claude se candidata às vagas por você",
          desc="Os dois pedidos prontos pra ligar o Indeed e o Chrome ao Claude, achar as vagas dos últimos 7 dias e montar cada candidatura sob medida na fórmula XYZ do Google."),
+    dict(n=18, slug="nuvem", kw="NUVEM", curto="O Claude matou o iCloud e o Drive",
+         desc="A Nuvem Cobaia: sua nuvem de fotos e vídeos num notebook velho, com o formato .cobaia, os números medidos de cada modo e a instalação em 4 comandos."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)
@@ -123,7 +125,7 @@ def foot(depth):
     return f'''<div class="cta rv">
   <span class="pf"><img src="{up}assets/img/luis.jpg" alt="Foto de perfil do @cobaia.dev" width="96" height="96"></span>
   <h2>30 dias, <em>30 experimentos</em></h2>
-  <p class="lede">Eu testo antes de você. Segue pra não perder o próximo.</p>
+  <p class="lede">Eu testo antes de você.</p>
   <a class="stamp" href="{REDES[0][1]}" target="_blank" rel="noopener">@COBAIA.DEV</a>
   {redes_botoes()}
 </div>
@@ -141,7 +143,7 @@ def prev_next(n, depth):
     if q:
         out.append(f'<a class="card glass red" href="{up}{q["slug"]}/" data-lock-day="{q["n"]}"><span class="d" data-when="DIA {q["n"]:02d} · libera às 12h">DIA {q["n"]:02d}{" · palavra " + q["kw"] if q["kw"] else ""} →</span><div class="t">{esc(q["curto"])}</div><p>{esc(q["desc"])}</p></a>')
     else:
-        out.append(f'<div class="card glass red locked"><span class="d">DIA {n+1:02d} · em breve</span><div class="t">Próximo experimento</div><p>Sai às 12h. Segue o @cobaia.dev pra ver primeiro.</p></div>')
+        out.append(f'<div class="card glass red locked"><span class="d">DIA {n+1:02d} · em breve</span><div class="t">Próximo experimento</div><p>Sai às 12h.</p></div>')
     return f'''<section class="rv" aria-labelledby="nx"><p class="eyebrow">continua a série</p><h2 id="nx">Os outros experimentos</h2><div class="next">{"".join(out)}</div></section>'''
 
 def hero(d, depth, kicker, h1, lede, meta):
