@@ -50,6 +50,8 @@ DIAS = [
          desc="Os dois pedidos prontos pra ligar o Indeed e o Chrome ao Claude, achar as vagas dos últimos 7 dias e montar cada candidatura sob medida na fórmula XYZ do Google."),
     dict(n=18, slug="nuvem", kw="NUVEM", topo=NUVEM_TOPO, curto="O Claude matou o iCloud e o Drive",
          desc="A Nuvem Cobaia: sua nuvem de fotos e vídeos num notebook velho, com o formato .cobaia, os números medidos de cada modo e a instalação em 4 comandos."),
+    dict(n=19, slug="icloud", kw=None, topo=NUVEM_TOPO, curto="Meu próprio iCloud num notebook velho",
+         desc="Um notebook velho de 64 GB vira a nuvem de fotos do iPhone: a instalação em 4 comandos, o app no iPhone e como liberar espaço com segurança."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)

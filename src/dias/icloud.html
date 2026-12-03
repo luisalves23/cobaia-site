@@ -1,0 +1,86 @@
+{"titulo": "O meu próprio iCloud num notebook velho", "kicker": "o guia gratuito do Dia 19", "h1": "O meu próprio <em>iCloud</em> num notebook velho, de graça", "lede": "Um notebook velho de 64 GB virou a nuvem de fotos do meu iPhone. Eu mando as fotos pelo celular, a Nuvem Cobaia compacta e guarda no notebook, e eu libero espaço no iPhone. Aqui está <b>o passo a passo, do notebook ao iPhone</b>.", "meta": ["leitura de 4 min", "código aberto (MIT)", "Debian 13 ou Ubuntu 24.04"]}
+---
+<style>
+.tbl2{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}
+.tbl2 th,.tbl2 td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl2 th{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tbl2 td:first-child{font-weight:700}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ghbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;padding:22px 24px 18px;border-radius:22px;background:var(--red);color:#0c0c0c;font-family:var(--f-display);font-size:clamp(24px,5.5vw,38px);letter-spacing:.02em;text-decoration:none;text-align:center;box-shadow:0 0 34px rgba(255,45,45,.4);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.ghbtn:hover{transform:scale(1.02)}
+.ghbtn svg{width:1.1em;height:1.1em;flex:none;margin-top:-4px}
+.ghnote{text-align:center;color:var(--dim);font-size:14px;margin:12px 0 0}
+</style>
+
+<section aria-labelledby="t1">
+  <p class="eyebrow">em 30 segundos</p>
+  <h2 id="t1">O resumo</h2>
+  <div class="tldr">
+    <div class="glass rv"><span class="ic">01</span><p>Um <b>notebook velho</b> vira a nuvem de fotos da casa. Você abre pelo iPhone, na rede de casa, <b>sem mensalidade</b>.</p></div>
+    <div class="glass rv rv-d1"><span class="ic">02</span><p>No modo <b>Máximo</b>, cada foto fica <b>~97% menor</b>. Numa simulação, <b>114,75 GB</b> couberam em <b>14,8 GB</b>: quase 8 vezes menos.</p></div>
+    <div class="glass rv rv-d2"><span class="ic">03</span><p>Com as fotos guardadas e conferidas no notebook, você <b>apaga do iPhone</b> e libera espaço.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t2">
+  <div class="read">
+    <p class="eyebrow">passo 1 · no notebook</p>
+    <h2 id="t2" class="rv">Instale em <em>4 comandos</em></h2>
+    <p class="rv">Notebook de 64 bits com Debian 13 ou Ubuntu 24.04, 2 GB de RAM ou mais, ligado no Wi-Fi ou no cabo. Abra o terminal e rode:</p>
+    <div class="prompt glass rv fan"><div class="prompt-h"><span><span class="t">Terminal</span> · copiar e colar</span><button class="copy" type="button" data-copy="c1">Copiar</button></div><pre id="c1">sudo apt install -y git
+git clone https://github.com/luisalves23/nuvem-cobaia.git
+cd nuvem-cobaia
+sudo ./instalar.sh</pre></div>
+    <p class="rv">No fim, aparece o endereço da sua nuvem e um <b>QR code</b>. O serviço liga sozinho junto com o notebook.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t3">
+  <div class="read">
+    <p class="eyebrow">passo 2 · no iPhone</p>
+    <h2 id="t3" class="rv">Vire um <em>app</em> no iPhone</h2>
+    <div class="steps">
+      <div class="step rv"><span class="n">1</span><div><h3>Aponte a câmera pro QR code</h3><p>Abra o endereço no Safari e crie a sua conta.</p></div></div>
+      <div class="step rv"><span class="n">2</span><div><h3>Adicione à Tela de Início</h3><p>Compartilhar → <b>Adicionar à Tela de Início</b>. Pra funcionar como app completo, o endereço precisa ser HTTPS (veja "Fora de casa").</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t4">
+  <div class="read">
+    <p class="eyebrow">passo 3 · enviar e liberar espaço</p>
+    <h2 id="t4" class="rv">Mande as fotos e <em>libere o iPhone</em></h2>
+    <ol class="guide">
+      <li class="glass rv"><span class="gn">1</span><div><b>Toque em enviar e escolha as fotos</b><span class="d">Dá pra mandar várias de uma vez. Se o Wi-Fi cair, o envio continua de onde parou.</span></div></li>
+      <li class="glass rv rv-d1"><span class="gn">2</span><div><b>Escolha o modo</b><span class="d"><b>100% fiel</b>: o original volta idêntico (fotos JPEG ~21% menores). <b>Máximo</b>: fotos ~97% menores, com perda de até 30% da qualidade.</span></div></li>
+      <li class="glass rv rv-d2"><span class="gn">3</span><div><b>Confira na galeria</b><span class="d">Cada foto mostra original × guardado e o método. No modo fiel, aparece "Conferido bit a bit".</span></div></li>
+      <li class="glass rv"><span class="gn">4</span><div><b>Só então apague do iPhone</b><span class="d">Fotos → selecione → apagar, e depois esvazie "Apagados Recentemente". O espaço volta em Ajustes → Geral → Armazenamento do iPhone.</span></div></li>
+    </ol>
+    <p class="rv"><b>Atenção:</b> no modo Máximo o original não é guardado. Pro que você não pode perder, use o modo <b>100% fiel</b>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t5">
+  <div class="read">
+    <p class="eyebrow">os limites</p>
+    <h2 id="t5" class="rv">O que ela <em>não faz</em></h2>
+    <ol class="guide">
+      <li class="glass rv"><span class="gn">1</span><div><b>Vídeo e HEIC no modo fiel: ~0%</b><span class="d">Já vêm comprimidos no limite. O ganho sem perda está nas fotos JPEG e PNG.</span></div></li>
+      <li class="glass rv rv-d1"><span class="gn">2</span><div><b>Não é backup em outro lugar</b><span class="d">Se o notebook quebrar, as fotos vão junto. Pro que importa, guarde uma segunda cópia (um pendrive com <b>nuvem-cobaia exportar</b>).</span></div></li>
+      <li class="glass rv rv-d2"><span class="gn">3</span><div><b>Vídeo no Máximo pesa num notebook velho</b><span class="d">Pode levar alguns minutos por minuto de vídeo, em segundo plano.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="t6">
+  <div class="read">
+    <p class="eyebrow">opcional</p>
+    <h2 id="t6" class="rv">Acessar <em>fora de casa</em></h2>
+    <ul class="okl rv">
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>Tailscale</b> (o mais simples): instale no notebook e no iPhone, entre na mesma conta e acesse <b>http://NOME-DO-NOTEBOOK:8064</b>.</div></li>
+      <li class="glass"><span class="ck" aria-hidden="true"></span><div><b>Cloudflare Tunnel</b> (HTTPS público): <b>cloudflared tunnel --url http://localhost:8064</b>.</div></li>
+    </ul>
+    <p class="rv">Quer entender como o .cobaia compacta? Está no <a href="../nuvem/">guia do Dia 18</a>.</p>
+    <a class="ghbtn rv" style="margin-top:26px" href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg><span>Acessar o repositório no GitHub</span></a>
+  </div>
+</section>
