@@ -186,7 +186,7 @@
 <section id="planos" aria-labelledby="h-planos"><div class="wrap center">
   <p class="eyebrow">preço de lançamento</p>
   <h2 id="h-planos">Escolha como você quer ressuscitar.</h2>
-  <p class="sub" id="promo-txt">Promoção até 02/12, às 23:59 (horário de Brasília). No dia 3 o preço volta ao normal.</p>
+  <p class="sub" id="promo-txt">Promoção reaberta por 7 dias: até 11/12, às 17:58 (horário de Brasília). Depois o preço volta ao normal.</p>
   <p class="aovivo" hidden><i></i><span data-on></span><span data-vis></span></p>
   <div class="timer" id="timer" aria-label="Tempo até o fim da promoção">
     <div class="glass"><b data-t="d">0</b><span>dias</span></div>
@@ -274,7 +274,7 @@
   <p>@cobaia.dev · eu testo, você aprende · <a href="../30-dias/">todos os experimentos</a> · <a href="../acesso/">já comprei, quero entrar</a></p>
 </div></footer>
 
-<div class="sticky-cta glass" id="sticky"><span>Promoção até 02/12<br><b>Ressuscitar meu notebook</b></span><a class="btn" href="#planos">Ver planos</a></div>
+<div class="sticky-cta glass" id="sticky"><span>Promoção até 11/12<br><b>Ressuscitar meu notebook</b></span><a class="btn" href="#planos">Ver planos</a></div>
 
 <script>
 (function(){
@@ -308,7 +308,7 @@
   precos(false);
 
   /* Medidor ao vivo desligado: ele gravava no Blob a cada 60 s e estourou a cota (ver api/ao-vivo.mjs). */
-  var FIM = new Date('2026-12-03T02:59:59Z').getTime(); // 02/12 23:59:59 em Brasília (UTC-3)
+  var FIM = new Date('2026-12-11T20:58:00Z').getTime(); // 11/12 17:58 em Brasília (UTC-3): 7 dias a partir da reabertura em 04/12
 
   document.querySelectorAll('[data-checkout]').forEach(function(a){
     var u = CHECKOUT[a.getAttribute('data-checkout')];
