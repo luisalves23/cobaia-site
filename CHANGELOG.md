@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-06
+- Guia premium do Galaxy Tab A 9.7 com S Pen (SM-P555M, gt5note10lte) em `/tablet/g/sm-p555m-h4v9/`, página própria do comprador que mandou os prints (Android 7.1.1, PC sem Wi-Fi, não quer os dados do tablet). No topo, "Monte o seu caminho": ele escolhe o meio (só o tablet, tablet + celular com Bugjaeger via OTG, ou tablet + celular + PC com a internet do celular pela ancoragem USB) e o sistema (7.1.1 enxugado, LineageOS 18.1 com ou sem Google, ou /e/OS-S com App Lounge). A página mostra só os módulos e passos do caminho escolhido. 16 módulos com faça / o que aparece / se não deu certo, comandos de ADB, Odin + TWRP, backup da EFS e rota de volta pelo firmware oficial. Os tópicos do XDA (TWRP 3.6.1 e LineageOS 18.1 do SM-P555) bloqueiam leitura automática: estão nas fontes marcados como não lidos, e nenhum sistema da comunidade tem teste publicado no P555M. Protegido pelo middleware como os outros guias de tablet.
+
 ## 2026-12-04
 - Notebook (`/notebook/`, Cloudflare e Vercel): promoção reaberta por 7 dias a pedido do Luis (novo vídeo de notebook). Volta o preço de lançamento (guia R$ 37,90, de R$ 97,90; suporte R$ 97,90, de R$ 197,90) com contagem regressiva até 11/12 às 17:58 (Brasília), 7 dias após subir. Depois disso a página volta sozinha ao preço normal.
 
