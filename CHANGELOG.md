@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-07
+- Guia do SM-P555M (`/tablet/g/sm-p555m-h4v9/`): os blocos de vários comandos (Prompt de Comando e Bugjaeger) viraram um bloco por comando, cada um com seu Copiar, e um aviso de "um comando por vez". O comprador colou o bloco de identidade inteiro no cmd do Windows: só o primeiro rodou direito e as respostas saíram grudadas no texto colado. Textos dos passos e do "o que aparece" ajustados pra dizer qual resposta vem de qual comando.
+
 ## 2026-12-06
 - Guia premium do Galaxy Tab A 9.7 com S Pen (SM-P555M, gt5note10lte) em `/tablet/g/sm-p555m-h4v9/`, página própria do comprador que mandou os prints (Android 7.1.1, PC sem Wi-Fi, não quer os dados do tablet). No topo, "Monte o seu caminho": ele escolhe o meio (só o tablet, tablet + celular com Bugjaeger via OTG, ou tablet + celular + PC com a internet do celular pela ancoragem USB) e o sistema (7.1.1 enxugado, LineageOS 18.1 com ou sem Google, ou /e/OS-S com App Lounge). A página mostra só os módulos e passos do caminho escolhido. 16 módulos com faça / o que aparece / se não deu certo, comandos de ADB, Odin + TWRP, backup da EFS e rota de volta pelo firmware oficial. Os tópicos do XDA (TWRP 3.6.1 e LineageOS 18.1 do SM-P555) bloqueiam leitura automática: estão nas fontes marcados como não lidos, e nenhum sistema da comunidade tem teste publicado no P555M. Protegido pelo middleware como os outros guias de tablet.
 
