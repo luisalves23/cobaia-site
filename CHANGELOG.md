@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-08
+- Guia do SM-P555M, módulo 8 passo 1: o Bifrost 2.1.4 pede IMEI/Número de série e tem o campo Firmware, e o comprador não achou o Check for Updates. O passo agora diz pra deixar Manual desmarcado, pôr o IMEI, deixar Firmware em branco (o Bifrost preenche) e que os botões Check for Updates e Download ficam no topo, acima do Manual, aparecendo só como ícones (setinha girando e seta pra baixo) se a janela estiver estreita. Conferido no código do Bifrost (DownloadView.kt).
+
 ## 2026-12-07
 - Guia do SM-P555M, módulo 8 passo 1: o Jeito 1 (Bifrost) virou três linhas com o caminho exato. Endereço novo do projeto (`github.com/zacharee/Bifrost/releases`, antes apontava pro nome antigo SamloaderKotlin), qual arquivo baixar em Assets (`bifrost-2.1.4-windows-amd64.zip`) e aviso pra não baixar "Source code", como abrir o `bifrost.exe` e o que preencher. O comprador achou que o nome entre parênteses era código-fonte e travou nesse passo.
 - Guia do SM-P555M (`/tablet/g/sm-p555m-h4v9/`): os blocos de vários comandos (Prompt de Comando e Bugjaeger) viraram um bloco por comando, cada um com seu Copiar, e um aviso de "um comando por vez". O comprador colou o bloco de identidade inteiro no cmd do Windows: só o primeiro rodou direito e as respostas saíram grudadas no texto colado. Textos dos passos e do "o que aparece" ajustados pra dizer qual resposta vem de qual comando.
