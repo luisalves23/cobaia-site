@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-09
+- Guia do SM-P555M: módulo 6 ganhou o passo 1, "o básico do PC" pra leigo (o que é driver, ADB, Odin e TWRP; o que é um caminho e como descobrir o de qualquer pasta; como mostrar a extensão dos arquivos; quando extrair e quando não; como abrir a janela preta na pasta certa; o truque de arrastar o arquivo pra janela pra colar o caminho). Os comandos de adb sideload do módulo 11 explicam o que fazer se o arquivo estiver em outra pasta ou com outro nome, e o módulo 8 aponta pro passo novo. Pedido do Luis: ensinar o porquê e como achar as coisas, sem depender do PC exato do comprador.
 - Guia do SM-P555M, módulos 8 e 9 reescritos pra iniciante total, a pedido do Luis: um clique por passo, o que aparece na tela em cada um e pra que serve cada arquivo. O módulo 8 agora tem 8 passos (pegar o Bifrost, baixar o firmware com o Bifrost em português e IMEI de 15 números, extrair o zip em C:\tab-a\firmware, TWRP, LineageOS, MindTheGapps, /e/OS, conferência da pasta). Explica que os .tar e .tar.md5 são "caixas lacradas" que vão inteiras pro Odin e não se extraem, e que o .enc4 do Bifrost pode ser ignorado. Módulo 9 com os mesmos 6 passos, mais detalhados.
 
 ## 2026-12-07
