@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-09
+- Guia do SM-P555M, módulos 8 e 9 reescritos pra iniciante total, a pedido do Luis: um clique por passo, o que aparece na tela em cada um e pra que serve cada arquivo. O módulo 8 agora tem 8 passos (pegar o Bifrost, baixar o firmware com o Bifrost em português e IMEI de 15 números, extrair o zip em C:\tab-a\firmware, TWRP, LineageOS, MindTheGapps, /e/OS, conferência da pasta). Explica que os .tar e .tar.md5 são "caixas lacradas" que vão inteiras pro Odin e não se extraem, e que o .enc4 do Bifrost pode ser ignorado. Módulo 9 com os mesmos 6 passos, mais detalhados.
+
 ## 2026-12-07
 - Guia do SM-P555M, módulo 8 passo 1: o Jeito 1 (Bifrost) virou três linhas com o caminho exato. Endereço novo do projeto (`github.com/zacharee/Bifrost/releases`, antes apontava pro nome antigo SamloaderKotlin), qual arquivo baixar em Assets (`bifrost-2.1.4-windows-amd64.zip`) e aviso pra não baixar "Source code", como abrir o `bifrost.exe` e o que preencher. O comprador achou que o nome entre parênteses era código-fonte e travou nesse passo.
 - Guia do SM-P555M (`/tablet/g/sm-p555m-h4v9/`): os blocos de vários comandos (Prompt de Comando e Bugjaeger) viraram um bloco por comando, cada um com seu Copiar, e um aviso de "um comando por vez". O comprador colou o bloco de identidade inteiro no cmd do Windows: só o primeiro rodou direito e as respostas saíram grudadas no texto colado. Textos dos passos e do "o que aparece" ajustados pra dizer qual resposta vem de qual comando.
