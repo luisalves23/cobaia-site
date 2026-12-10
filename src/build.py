@@ -52,6 +52,8 @@ DIAS = [
          desc="A Nuvem Cobaia: sua nuvem de fotos e vídeos num notebook velho, com o formato .cobaia, os números medidos de cada modo e a instalação em 4 comandos."),
     dict(n=19, slug="icloud", kw=None, topo=NUVEM_TOPO, curto="Meu próprio iCloud num notebook velho",
          desc="Um notebook velho de 64 GB vira a nuvem de fotos do iPhone: a instalação em 4 comandos, o app no iPhone e como liberar espaço com segurança."),
+    dict(n=20, slug="tv", kw="TV", curto="A sua TV nunca mais vai travar",
+         desc="O mega prompt pra colar em qualquer Claude e deixar a Smart TV leve de novo: apps escondidos desligados, cache limpo e tela inicial sem propaganda. Android TV, Google TV, Samsung e LG."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)

@@ -19,6 +19,7 @@ const items = [
   ['dia17', 'DIA 17/30', 'O CLAUDE ACHA AS VAGAS E <span>SE CANDIDATA</span>', 'VAGA'],
   ['dia18', 'DIA 18/30', 'A SUA NUVEM DE FOTOS NO <span>NOTEBOOK VELHO</span>', 'NUVEM'],
   ['dia19', 'DIA 19/30', 'O MEU PRÓPRIO <span>ICLOUD</span> NUM NOTEBOOK VELHO', 'ICLOUD'],
+  ['dia20', 'DIA 20/30', 'A SUA TV NUNCA MAIS VAI <span>TRAVAR</span>', 'TV'],
   ['hub', 'PROJETO 30 DIAS', '30 DIAS, <span>30 EXPERIMENTOS</span> COM CLAUDE', null],
 ];
 const css = `@font-face{font-family:Anton;src:url(${A}fonts/anton-latin-400-normal.woff2)}@font-face{font-family:M;font-weight:700;src:url(${A}fonts/jetbrains-mono-latin-700-normal.woff2)}@font-face{font-family:S;font-style:italic;src:url(${A}fonts/instrument-serif-latin-400-italic.woff2)}
