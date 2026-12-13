@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-13
+- `/cubo/` virou PWA: `manifest.webmanifest` (nome Cubo, tela cheia, ícones 192/512 e maskable em `cubo/icons/`), `cubo/sw.js` (funciona offline depois da primeira visita, inclusive o resolvedor e o three.js do cdnjs; página em rede primeiro, resto em cache) e botão "Instalar app" no topo (Android/Chrome pelo aviso do navegador; no iPhone mostra o caminho Compartilhar > Adicionar à Tela de Início). Ao mudar arquivos do app, subir a versão `cubo-vN` no `sw.js`.
 - App de cubo mágico em `/cubo/` (fora da série 30 dias, sem card em `/30-dias/`), a pedido do Luis: trilha de 18 lições do zero ao CFOP (notação, método de camadas completo, F2L, OLL e PLL em 2 olhares), cubo 3D (three.js r128 pelo cdnjs) que demonstra cada passo, exercícios com conferência e dica por etapa, revisão diária, cubo livre com cronômetro (inspeção e média de 5) e resolvedor onde se pintam as cores do cubo físico (Kociemba via cubejs, MIT, rodando num Web Worker: `cubo/solver-worker.js`, `cubo/cube.js`, `cubo/solve.js`). Página estática, sem Worker nem dependência; progresso salvo no navegador (chaves `cubo-*`).
 
 ## 2026-12-10

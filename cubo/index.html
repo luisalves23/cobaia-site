@@ -2,7 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cubo">
 <title>Cubo mágico: do zero ao avançado</title>
 <meta name="claude:search" content="App para aprender a resolver o cubo mágico 3x3x3, com trilha de lições do básico ao CFOP, cubo 3D interativo que demonstra cada passo e exercícios práticos com dicas. Inclui um resolvedor onde você pinta as cores do seu cubo e acompanha a solução movimento a movimento, e uma área de treino com cronômetro. Parecido com um curso estilo Duolingo de cubo mágico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#0f1012);--card:light-dark(#ffffff,#1a1c20);--ink:light-dark(#15171a,#f0f0ec);--mut:light-dark(#5c6068,#a3a7ae);--line:light-dark(#e2e2dc,#2b2e34);--stage:#16181c;--acc:#ffd500;--ok:#00965a;--bad:#c41e3a;--blue:#0051ba}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.08;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -27,13 +35,18 @@ code,.alg{font-family:Rubik,sans-serif;font-weight:600}
 <body>
 
 <style>
-#top{background:var(--stage);color:#f0f0ec}
+#top{background:var(--stage);color:#f0f0ec;padding-top:env(safe-area-inset-top)}
+#top .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#inst{margin-left:auto;min-height:38px;padding:0 14px;border-radius:10px;background:var(--acc);color:#15171a;font-weight:600;font-size:15px}
+.iosTip{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:var(--card);color:var(--ink);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 8px 30px #0006}
+.iosTip button{position:absolute;top:6px;right:6px;width:36px;height:36px;font-size:20px}
 #top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
 #top .logo{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
 #top .logo i{width:7px;height:7px;border-radius:2px}
 #top b{font-weight:700;font-size:18px}
 </style>
-<header id="top"><div class="wrap"><span class="logo" aria-hidden="true"><i style="background:#ffd500"></i><i style="background:#009e60"></i><i style="background:#ff5800"></i><i style="background:#c41e3a"></i><i style="background:#fff"></i><i style="background:#0051ba"></i><i style="background:#009e60"></i><i style="background:#ffd500"></i><i style="background:#c41e3a"></i></span><b>Cubo mágico</b></div></header>
+<header id="top"><div class="wrap"><span class="logo" aria-hidden="true"><i style="background:#ffd500"></i><i style="background:#009e60"></i><i style="background:#ff5800"></i><i style="background:#c41e3a"></i><i style="background:#fff"></i><i style="background:#0051ba"></i><i style="background:#009e60"></i><i style="background:#ffd500"></i><i style="background:#c41e3a"></i></span><b>Cubo mágico</b><button id="inst" hidden>Instalar app</button></div></header>
+<div class="iosTip" id="iostip" hidden role="dialog" aria-label="Como instalar"><button id="iosx" aria-label="Fechar">×</button>Para instalar no iPhone: no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</div>
 
 <style>
 .stagebox{position:relative;background:radial-gradient(120% 90% at 50% 40%,#262a31,#121417 70%);overflow:hidden;touch-action:none}
@@ -90,7 +103,7 @@ code,.alg{font-family:Rubik,sans-serif;font-weight:600}
 <!-- LIÇÃO -->
 <style>
 #v-licao{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding-bottom:0}
-#v-licao .lt{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--stage);color:#f0f0ec;min-height:54px}
+#v-licao .lt{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:var(--stage);color:#f0f0ec;min-height:54px}
 #v-licao .lt b{font-size:17px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .x{width:44px;height:44px;border-radius:10px;font-size:22px;color:#f0f0ec;flex:none}
 .dots{display:flex;gap:4px;flex:none}
@@ -1333,6 +1346,20 @@ function route() {
 }
 addEventListener('hashchange', route);
 route();
+
+// ---------------- PWA ----------------
+try { if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let deferred = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#inst').hidden = false; });
+addEventListener('appinstalled', () => { deferred = null; $('#inst').hidden = true; });
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !standalone) $('#inst').hidden = false;
+$('#inst').onclick = async () => {
+  if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; $('#inst').hidden = true; }
+  else if (ios) $('#iostip').hidden = false;
+};
+$('#iosx').onclick = () => { $('#iostip').hidden = true; };
 }
 </script>
 </body>
