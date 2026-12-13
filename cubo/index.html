@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubo mágico: do zero ao avançado</title>
+<meta name="claude:search" content="App para aprender a resolver o cubo mágico 3x3x3, com trilha de lições do básico ao CFOP, cubo 3D interativo que demonstra cada passo e exercícios práticos com dicas. Inclui um resolvedor onde você pinta as cores do seu cubo e acompanha a solução movimento a movimento, e uma área de treino com cronômetro. Parecido com um curso estilo Duolingo de cubo mágico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#0f1012);--card:light-dark(#ffffff,#1a1c20);--ink:light-dark(#15171a,#f0f0ec);--mut:light-dark(#5c6068,#a3a7ae);--line:light-dark(#e2e2dc,#2b2e34);--stage:#16181c;--acc:#ffd500;--ok:#00965a;--bad:#c41e3a;--blue:#0051ba}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;background:var(--acc);color:#15171a}
+.btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+code,.alg{font-family:Rubik,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--stage);color:#f0f0ec}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+#top .logo{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
+#top .logo i{width:7px;height:7px;border-radius:2px}
+#top b{font-weight:700;font-size:18px}
+</style>
+<header id="top"><div class="wrap"><span class="logo" aria-hidden="true"><i style="background:#ffd500"></i><i style="background:#009e60"></i><i style="background:#ff5800"></i><i style="background:#c41e3a"></i><i style="background:#fff"></i><i style="background:#0051ba"></i><i style="background:#009e60"></i><i style="background:#ffd500"></i><i style="background:#c41e3a"></i></span><b>Cubo mágico</b></div></header>
+
+<style>
+.stagebox{position:relative;background:radial-gradient(120% 90% at 50% 40%,#262a31,#121417 70%);overflow:hidden;touch-action:none}
+.stagebox canvas{display:block;width:100%!important;height:100%!important}
+.cap{position:absolute;left:12px;right:12px;bottom:10px;color:#f0f0ec;font-size:15px;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000}
+.mv{position:absolute;top:10px;left:14px;font-size:34px;font-weight:800;color:var(--acc);pointer-events:none}
+.drag{position:absolute;top:12px;right:14px;font-size:13px;color:#9aa0a8;pointer-events:none}
+</style>
+
+<!-- TRILHA -->
+<style>
+#v-trilha .hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--stage);color:#f0f0ec}
+#v-trilha .hero .stagebox{height:clamp(230px,38vh,380px)}
+#v-trilha .hero .txt{padding:18px 16px 22px;max-width:1240px;margin:0 auto;width:100%}
+#v-trilha h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+#v-trilha .hero p{margin:8px 0 0;color:#c4c7cc;max-width:60ch}
+.bar{height:8px;border-radius:8px;background:#ffffff22;overflow:hidden;margin-top:14px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+@media(min-width:900px){#v-trilha .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#v-trilha .hero .stagebox{height:380px;order:2}#v-trilha .hero .txt{padding-left:max(16px,calc((100vw - 1240px)/2 + 16px))}}
+.today{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:20px 0}
+.tcard{background:var(--card);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:10px}
+.tcard small{color:var(--mut);font-size:14px}
+.tcard h3{font-size:20px}
+.tcard .btn{align-self:flex-start}
+.mod{margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.mod h2{font-size:22px}
+.mod span{width:14px;height:14px;border-radius:4px;flex:none}
+.path{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.les{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line);min-height:68px}
+.les .sq{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;font-weight:700;color:#15171a;box-shadow:inset 0 -3px 0 #0003}
+.les b{display:block;font-weight:600}
+.les small{color:var(--mut);font-size:14px}
+.les.next{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.les .st{margin-left:auto;font-size:13px;color:var(--mut);flex:none}
+.les.done .st{color:var(--ok);font-weight:600}
+</style>
+<main id="v-trilha" class="view">
+  <section class="hero">
+    <div class="stagebox slot" id="slot-trilha"></div>
+    <div class="txt">
+      <h1>Do primeiro giro ao CFOP</h1>
+      <p>Uma lição por vez: o cubo 3D mostra cada passo, você treina com exercícios e segue no seu ritmo.</p>
+      <div class="bar"><i id="pbar"></i></div>
+      <p id="ptxt" style="font-size:14px;margin-top:6px"></p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="today" id="today"></div>
+    <div id="path"></div>
+    <p style="color:var(--mut);font-size:14px;margin:28px 0">Seu progresso fica salvo neste navegador. Resolvedor: algoritmo de Kociemba (biblioteca cubejs, MIT). 3D: three.js.</p>
+  </div>
+</main>
+
+<!-- LIÇÃO -->
+<style>
+#v-licao{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding-bottom:0}
+#v-licao .lt{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--stage);color:#f0f0ec;min-height:54px}
+#v-licao .lt b{font-size:17px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{width:44px;height:44px;border-radius:10px;font-size:22px;color:#f0f0ec;flex:none}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:9px;height:9px;border-radius:3px;background:#ffffff30}
+.dots i.on{background:var(--acc)}.dots i.cur{background:#fff}
+#v-licao .body{flex:1;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#v-licao .stagebox{height:clamp(220px,40vh,440px)}
+#v-licao .panel{overflow-y:auto;padding:16px 16px 28px}
+#v-licao .panel>div{max-width:680px;margin:0 auto}
+@media(min-width:900px){#v-licao .body{grid-template-rows:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#v-licao .stagebox{height:100%}}
+.panel h2{font-size:26px;margin-bottom:8px}
+.panel .lead{font-size:18px;font-weight:500;margin:0 0 12px}
+.panel ul,.panel ol{padding-left:22px}.panel li{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{min-width:40px;padding:6px 9px;border-radius:9px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;text-align:center}
+.chip.done{background:var(--ok);color:#fff;box-shadow:none}.chip.cur{background:var(--acc);color:#15171a;box-shadow:none}
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);margin:8px 0;min-height:48px}
+.opt.right{box-shadow:inset 0 0 0 2.5px var(--ok)}.opt.wrong{box-shadow:inset 0 0 0 2.5px var(--bad)}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:500}
+.fb.ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}.fb.no{background:color-mix(in srgb,var(--bad) 14%,transparent)}.fb.tip{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.pad button{min-height:48px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:17px}
+.pad button.hl{background:var(--acc);color:#15171a;box-shadow:none}
+.pad button.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hist{font-size:14px;color:var(--mut);min-height:22px;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mut)}
+</style>
+<section id="v-licao" hidden>
+  <div class="lt"><button class="x" id="lclose" aria-label="Fechar lição">×</button><b id="ltitle"></b><span class="dots" id="ldots"></span></div>
+  <div class="body">
+    <div class="stagebox slot" id="slot-licao"></div>
+    <div class="panel"><div id="lpanel"></div></div>
+  </div>
+</section>
+
+<!-- PRATICAR -->
+<style>
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.view h2.t{font-size:clamp(28px,5vw,40px);font-weight:800;margin:22px 0 4px}
+#slot-praticar,#slot-resolver{height:clamp(260px,44vh,460px);border-radius:16px}
+.timer{font-size:clamp(48px,12vw,72px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.times span{padding:4px 9px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+label.chk{display:flex;align-items:center;gap:8px;min-height:44px}
+label.chk input{width:20px;height:20px}
+</style>
+<main id="v-praticar" class="view wrap" hidden>
+  <h2 class="t">Praticar</h2>
+  <p class="small">Cubo livre: embaralhe, gire, peça dica. E um cronômetro para o seu cubo de verdade.</p>
+  <div class="two">
+    <div>
+      <div class="stagebox slot" id="slot-praticar"></div>
+    </div>
+    <div>
+      <div class="row"><button class="btn" id="p-scr">Embaralhar</button><button class="btn sec" id="p-undo">Desfazer</button><button class="btn sec" id="p-reset">Resetar</button></div>
+      <p class="hist" id="p-info"></p>
+      <div class="pad" id="p-pad"></div>
+      <div class="row"><button class="btn sec" id="p-hint">Dica (método de camadas)</button><button class="btn sec" id="p-solve">Resolver tudo</button></div>
+      <div id="p-hout"></div>
+      <div class="tcard" style="margin-top:18px">
+        <h3>Cronômetro</h3>
+        <div class="timer" id="t-disp">0,00</div>
+        <label class="chk"><input type="checkbox" id="t-insp"> Inspeção de 15 s</label>
+        <div class="row" style="margin:0"><button class="btn" id="t-go">Iniciar</button><button class="btn sec" id="t-clear">Limpar tempos</button></div>
+        <div class="small" id="t-ao5"></div>
+        <div class="times" id="t-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- RESOLVEDOR -->
+<style>
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pal button{width:46px;height:46px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #0003;position:relative}
+.pal button.sel{outline:3px solid var(--ink);outline-offset:2px}
+.pal button small{position:absolute;bottom:-18px;left:0;right:0;font-size:11px;color:var(--mut)}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:460px;margin:26px 0 12px}
+.face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;background:#15171a;border-radius:8px}
+.face button{aspect-ratio:1;border-radius:4px}
+.face button.c{cursor:default}
+.seg{display:inline-flex;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+input.txt{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Rubik,sans-serif;padding:0 12px}
+</style>
+<main id="v-resolver" class="view wrap" hidden>
+  <h2 class="t">Resolvedor</h2>
+  <p class="small">Segure seu cubo com o <b>amarelo em cima</b> e o <b>verde de frente</b>. Passe as cores para cá e siga a solução no 3D, um movimento por vez.</p>
+  <div class="two">
+    <div><div class="stagebox slot" id="slot-resolver"></div></div>
+    <div id="r-edit">
+      <div class="seg" role="tablist"><button class="on" data-m="pint">Pintar cores</button><button data-m="emb">Digitar embaralhamento</button><button data-m="prat">Usar o cubo do Praticar</button></div>
+      <div id="r-pint">
+        <div class="pal" id="r-pal"></div>
+        <div class="net" id="r-net"></div>
+        <p class="small">Toque numa cor e depois nos quadradinhos. Os centros já vêm certos. A face de cima (amarela) tem o lado azul no alto; a de baixo (branca) tem o verde no alto.</p>
+        <div class="row"><button class="btn sec" id="r-clear">Limpar</button><button class="btn sec" id="r-fill">Começar do resolvido</button></div>
+      </div>
+      <div id="r-emb" hidden>
+        <p class="small" style="margin-top:14px">Cole a sequência que você usou para embaralhar, por exemplo: R U2 F' L D B2</p>
+        <input class="txt" id="r-seq" placeholder="R U2 F' L D B2" autocomplete="off" spellcheck="false">
+        <div class="row"><button class="btn sec" id="r-apply">Aplicar</button></div>
+      </div>
+      <div class="row"><button class="btn" id="r-go">Resolver</button></div>
+      <div id="r-msg"></div>
+    </div>
+    <div id="r-play" hidden>
+      <h3 style="font-size:22px;margin:8px 0" id="r-count"></h3>
+      <div class="fb tip" id="r-now">Toque em Próximo e faça o mesmo movimento no seu cubo.</div>
+      <div class="chips" id="r-chips"></div>
+      <div class="row"><button class="btn sec" id="r-prev" aria-label="Movimento anterior">◀ Voltar</button><button class="btn" id="r-next">Próximo ▶</button><button class="btn sec" id="r-auto">Tocar tudo</button></div>
+      <div class="row"><button class="btn sec" id="r-back">Editar cores de novo</button></div>
+    </div>
+  </div>
+</main>
+
+<style>
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav#tabs a{display:grid;place-items:center;min-height:62px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;gap:2px;padding-top:6px}
+nav#tabs a svg{width:22px;height:22px}
+nav#tabs a.on{color:var(--ink)}nav#tabs a.on svg{color:var(--blue)}
+</style>
+<nav id="tabs">
+  <a href="#trilha" data-v="trilha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>Trilha</a>
+  <a href="#praticar" data-v="praticar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>Praticar</a>
+  <a href="#resolver" data-v="resolver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Resolvedor</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Modelo do cubo: 54 facetas na ordem URFDLB (mesma do cubejs / Kociemba).
+(function (root) {
+  const FACES = 'URFDLB';
+  const N = { U: [0, 1, 0], R: [1, 0, 0], F: [0, 0, 1], D: [0, -1, 0], L: [-1, 0, 0], B: [0, 0, -1] };
+
+  function geom(i) {
+    const f = FACES[(i / 9) | 0], k = i % 9, r = (k / 3) | 0, c = k % 3;
+    let p;
+    switch (f) {
+      case 'U': p = [c - 1, 1, r - 1]; break;
+      case 'R': p = [1, 1 - r, 1 - c]; break;
+      case 'F': p = [c - 1, 1 - r, 1]; break;
+      case 'D': p = [c - 1, -1, 1 - r]; break;
+      case 'L': p = [-1, 1 - r, c - 1]; break;
+      case 'B': p = [1 - c, 1 - r, -1]; break;
+    }
+    return { f, p, n: N[f] };
+  }
+  const G = Array.from({ length: 54 }, (_, i) => geom(i));
+  const key = (p, n) => p.join(',') + '|' + n.join(',');
+  const IDX = {};
+  G.forEach((g, i) => (IDX[key(g.p, g.n)] = i));
+
+  const AX = { x: 0, y: 1, z: 2 };
+  // rotação +90° (mão direita) sobre o eixo
+  function rot(v, a, q) {
+    let [x, y, z] = v;
+    for (let t = 0; t < ((q % 4) + 4) % 4; t++) {
+      if (a === 'x') [y, z] = [-z, y];
+      else if (a === 'y') [z, x] = [-x, z];
+      else [x, y] = [-y, x];
+    }
+    return [x, y, z];
+  }
+  // movimento base: eixo, camadas (valores da coordenada), sentido (q)
+  const ALL = [-1, 0, 1];
+  const BASE = {
+    R: ['x', [1], -1], L: ['x', [-1], 1], U: ['y', [1], -1], D: ['y', [-1], 1], F: ['z', [1], -1], B: ['z', [-1], 1],
+    M: ['x', [0], 1], E: ['y', [0], 1], S: ['z', [0], -1],
+    r: ['x', [0, 1], -1], l: ['x', [-1, 0], 1], u: ['y', [0, 1], -1], d: ['y', [-1, 0], 1], f: ['z', [0, 1], -1], b: ['z', [-1, 0], 1],
+    x: ['x', ALL, -1], y: ['y', ALL, -1], z: ['z', ALL, -1],
+  };
+  const PERM = {};
+  for (const m in BASE) {
+    const [a, layers, q] = BASE[m];
+    const perm = new Array(54); // novo[perm[i]] = velho[i]
+    for (let i = 0; i < 54; i++) {
+      const g = G[i];
+      if (layers.includes(g.p[AX[a]])) perm[i] = IDX[key(rot(g.p, a, q), rot(g.n, a, q))];
+      else perm[i] = i;
+    }
+    PERM[m] = perm;
+  }
+
+  function parse(alg) {
+    const out = [];
+    const re = /([URFDLBMESxyzurfdlb])(w?)(2|')?('?)/g;
+    const s = (alg || '').replace(/[()\[\]]/g, ' ').replace(/’/g, "'");
+    let t;
+    while ((t = re.exec(s))) {
+      let face = t[1];
+      if (t[2] && 'URFDLB'.includes(face)) face = face.toLowerCase();
+      const mod = t[3] === '2' ? '2' : t[3] === "'" || t[4] === "'" ? "'" : '';
+      out.push(face + mod);
+    }
+    return out;
+  }
+  const turns = (m) => (m.endsWith('2') ? 2 : m.endsWith("'") ? 3 : 1);
+  function apply(state, moves) {
+    let s = state.slice();
+    for (const m of typeof moves === 'string' ? parse(moves) : moves) {
+      const p = PERM[m[0]];
+      for (let t = turns(m); t > 0; t--) {
+        const n = new Array(54);
+        for (let i = 0; i < 54; i++) n[p[i]] = s[i];
+        s = n;
+      }
+    }
+    return s;
+  }
+  const invMove = (m) => (m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m + "'");
+  const invert = (moves) => (typeof moves === 'string' ? parse(moves) : moves).slice().reverse().map(invMove);
+  const solved = () => FACES.split('').flatMap((f) => Array(9).fill(f));
+
+  // ---------- peças e verificações de etapa ----------
+  const pieces = {};
+  G.forEach((g, i) => {
+    const k = g.p.join(',');
+    (pieces[k] = pieces[k] || []).push(i);
+  });
+  const PIECES = Object.values(pieces).filter((a) => a.length > 1); // 8 cantos + 12 arestas
+  const faceIdx = (f) => FACES.indexOf(f);
+  const center = (s, f) => s[faceIdx(f) * 9 + 4];
+  const ok = (s, i) => s[i] === s[faceIdx(G[i].f) * 9 + 4];
+  const faceWith = (s, color) => FACES.split('').find((f) => center(s, f) === color);
+  const touches = (pc, f) => pc.some((i) => G[i].f === f);
+  const OPP = { U: 'D', D: 'U', R: 'L', L: 'R', F: 'B', B: 'F' };
+  const W = 'D', Y = 'U'; // cores (ids) branco e amarelo
+
+  function ctx(s) {
+    const wf = faceWith(s, W), yf = OPP[wf];
+    return { wf, yf };
+  }
+  const allOk = (s, pcs) => pcs.every((pc) => pc.every((i) => ok(s, i)));
+  const C = {
+    daisy(s) {
+      const { yf } = ctx(s);
+      return PIECES.filter((pc) => pc.length === 2 && touches(pc, yf)).every((pc) => s[pc.find((i) => G[i].f === yf)] === W);
+    },
+    cross(s) {
+      const { wf } = ctx(s);
+      return allOk(s, PIECES.filter((pc) => pc.length === 2 && touches(pc, wf)));
+    },
+    f1l(s) {
+      const { wf } = ctx(s);
+      return allOk(s, PIECES.filter((pc) => touches(pc, wf)));
+    },
+    f2l(s) {
+      const { yf } = ctx(s);
+      return allOk(s, PIECES.filter((pc) => !touches(pc, yf)));
+    },
+    ycross(s) {
+      const { yf } = ctx(s);
+      return C.f2l(s) && PIECES.filter((pc) => pc.length === 2 && touches(pc, yf)).every((pc) => s[pc.find((i) => G[i].f === yf)] === Y);
+    },
+    oll(s) {
+      const { yf } = ctx(s);
+      return C.f2l(s) && PIECES.filter((pc) => touches(pc, yf)).every((pc) => s[pc.find((i) => G[i].f === yf)] === Y);
+    },
+    yedges(s) {
+      const { yf } = ctx(s);
+      return C.f2l(s) && allOk(s, PIECES.filter((pc) => pc.length === 2 && touches(pc, yf)));
+    },
+    ycorners(s) {
+      const { yf } = ctx(s);
+      if (!C.yedges(s)) return false;
+      return PIECES.filter((pc) => pc.length === 3 && touches(pc, yf)).every((pc) => {
+        const want = pc.map((i) => center(s, G[i].f)).sort().join('');
+        return pc.map((i) => s[i]).sort().join('') === want;
+      });
+    },
+    solved(s) {
+      return s.every((c, i) => ok(s, i));
+    },
+  };
+  // etapa atual do método de camadas
+  const STAGES = [
+    ['cross', 'Cruz branca'], ['f1l', 'Cantos brancos'], ['f2l', 'Segunda camada'], ['ycross', 'Cruz amarela'],
+    ['yedges', 'Arestas amarelas'], ['ycorners', 'Posicionar cantos'], ['solved', 'Orientar cantos'],
+  ];
+  function stage(s) {
+    for (let k = 0; k < STAGES.length; k++) if (!C[STAGES[k][0]](s)) return k;
+    return STAGES.length;
+  }
+
+  // busca em largura com "macros" (para dicas)
+  function hint(s, goal, macros, limit = 120000) {
+    const test = C[goal];
+    if (test(s)) return [];
+    const start = s.join('');
+    const seen = new Set([start]);
+    let frontier = [[s, []]];
+    let count = 0;
+    while (frontier.length) {
+      const next = [];
+      for (const [st, path] of frontier) {
+        for (const m of macros) {
+          const ns = apply(st, m);
+          const k = ns.join('');
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const np = path.concat([m]);
+          if (test(ns)) return np;
+          next.push([ns, np]);
+          if (++count > limit) return null;
+        }
+      }
+      frontier = next;
+    }
+    return null;
+  }
+
+  // ---------- dicas por etapa ----------
+  const okCount = (s, pcs) => pcs.reduce((n, pc) => n + (pc.every((i) => ok(s, i)) ? 1 : 0), 0);
+  const edgesOf = (f) => PIECES.filter((pc) => pc.length === 2 && touches(pc, f));
+  const SCORE = {
+    petals: (s) => { const { yf } = ctx(s); return edgesOf(yf).filter((pc) => s[pc.find((i) => G[i].f === yf)] === W).length; },
+    cross: (s) => okCount(s, edgesOf(ctx(s).wf)),
+    dc: (s) => SCORE.petals(s) + SCORE.cross(s),
+    f1l: (s) => okCount(s, PIECES.filter((pc) => touches(pc, ctx(s).wf))),
+    mid: (s) => { const { wf, yf } = ctx(s); return okCount(s, PIECES.filter((pc) => !touches(pc, wf) && !touches(pc, yf))); },
+    f2l: (s) => okCount(s, PIECES.filter((pc) => !touches(pc, ctx(s).yf))),
+    yup: (s) => { const { yf } = ctx(s); return PIECES.filter((pc) => pc.length === 3 && touches(pc, yf)).filter((pc) => s[pc.find((i) => G[i].f === yf)] === Y).length; },
+  };
+  const F18 = 'URFDLB'.split('').flatMap((f) => [f, f + "'", f + '2']);
+  const AUF = ['U', "U'", 'U2'], Yr = ['y', "y'", 'y2'];
+  const SX = "R U R' U'", RD = "R' D' R D";
+  const SPEC = {
+    daisy: { goal: 'daisy', macros: F18, score: 'dc' },
+    undo: { goal: 'solved', macros: F18 },
+    cross: { goal: 'cross', macros: AUF.concat(['F2', 'R2', 'B2', 'L2']), score: 'cross' },
+    crossd: { goal: 'cross', macros: F18, score: 'cross' },
+    f1l: { goal: 'f1l', macros: AUF.concat(Yr, [SX, SX + ' ' + SX + ' ' + SX, (SX + ' ').repeat(5).trim()]), score: 'f1l', guard: 'cross' },
+    f2l: { goal: 'f2l', macros: AUF.concat(Yr, ["U R U' R' U' F' U F", "U' L' U L U F U' F'"]), score: 'mid', guard: 'f1l' },
+    ycross: { goal: 'ycross', macros: AUF.concat(["F R U R' U' F'"]) },
+    yedges: { goal: 'yedges', macros: AUF.concat(Yr, ["R U R' U R U2 R'"]) },
+    ycorners: { goal: 'ycorners', macros: Yr.concat(["U R U' L' U R' U' L"]) },
+    orient: { goal: 'solved', macros: AUF.concat([RD + ' ' + RD, (RD + ' ').repeat(4).trim()]), score: 'yup' },
+    pairs: { goal: 'f2l', macros: AUF.concat(Yr, ["R U R'", "R U' R'", "F' U F", "F' U' F", "R U2 R'"]), score: 'f2l', guard: 'cross' },
+    oll: { goal: 'oll', macros: AUF.concat(["R U R' U R U2 R'", "R U2 R' U' R U' R'", "F R U R' U' F'"]) },
+    pll: { goal: 'solved', macros: AUF.concat(["R' F R' B2 R F' R' B2 R2", "R U' R U R U R U' R' U' R2", "R2 U R U R' U' R' U' R' U R'", "M2 U M2 U2 M2 U M2", "M' U M2 U M2 U M' U2 M2"]) },
+  };
+  const STAGE_SPEC = ['crossd', 'f1l', 'f2l', 'ycross', 'yedges', 'ycorners', 'orient'];
+  // procura a sequência de macros que completa a etapa ou avança o placar
+  function hintSpec(s, key, limit = 60000, maxStage = 0) {
+    if (key === 'full') {
+      let k = stage(s);
+      if (maxStage >= 6 && k < 6) k = 6; // no meio do R' D' R D as camadas de baixo ficam bagunçadas
+      if (k >= STAGES.length) return { path: [], key };
+      let sk = STAGE_SPEC[k];
+      if (k === 0) sk = SCORE.dc(s) >= 4 ? 'cross' : 'daisy';
+      return Object.assign(hintSpec(s, sk, limit), { stage: k });
+    }
+    const sp = SPEC[key];
+    const goal = C[sp.goal];
+    if (goal(s)) return { path: [], key };
+    const sc = sp.score ? SCORE[sp.score] : null, base = sc ? sc(s) : 0;
+    const guard = sp.guard ? C[sp.guard] : null;
+    const win = (ns) => goal(ns) || (sc && sc(ns) > base && (!guard || guard(ns)));
+    const seen = new Set([s.join('')]);
+    let frontier = [[s, []]], count = 0;
+    while (frontier.length) {
+      const next = [];
+      for (const [st, path] of frontier) {
+        for (const m of sp.macros) {
+          const ns = apply(st, m);
+          const k2 = ns.join('');
+          if (seen.has(k2)) continue;
+          seen.add(k2);
+          const np = path.concat([m]);
+          if (win(ns)) return { path: np, key, done: goal(ns) };
+          next.push([ns, np]);
+          if (++count > limit) return { path: null, key };
+        }
+      }
+      frontier = next;
+    }
+    return { path: null, key };
+  }
+
+  const api = { BASE, turns, SCORE, FACES, G, PERM, parse, apply, invert, invMove, solved, C, STAGES, stage, hint, hintSpec, SPEC, PIECES };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.CM = api;
+})(this);
+
+</script>
+<script>
+// Trilha de lições. Cores: U amarelo, F verde, R laranja, L vermelho, B azul, D branco.
+(function (root) {
+  const D0 = 'F2 R2 B2 L2'; // margarida pronta (a partir do cubo resolvido)
+  const RA = "U R U' R' U' F' U F", LA = "U' L' U L U F U' F'";
+  const SX = "R U R' U'";
+  const MODS = [
+    { id: 'm1', name: 'Fundamentos', color: '#009e60' },
+    { id: 'm2', name: 'Primeira camada', color: '#c41e3a' },
+    { id: 'm3', name: 'Segunda camada', color: '#0051ba' },
+    { id: 'm4', name: 'Última camada', color: '#ff5800' },
+    { id: 'm5', name: 'Avançado: CFOP', color: '#e0b000' },
+  ];
+  const L = [
+    {
+      id: 'pecas', mod: 'm1', title: 'As peças do cubo', short: 'Centros, arestas e cantos',
+      body: `<p>O cubo 3x3x3 tem 26 peças visíveis, de três tipos:</p>
+<ul><li><b>Centros (6)</b>: uma cor só. Nunca saem do lugar, por isso definem a cor de cada face.</li>
+<li><b>Arestas (12)</b>: duas cores, ficam entre dois centros.</li>
+<li><b>Cantos (8)</b>: três cores, ficam nas quinas.</li></ul>
+<p>As cores opostas nunca mudam: <b>branco e amarelo</b>, <b>verde e azul</b>, <b>vermelho e laranja</b>.</p>
+<p>A virada de chave: você não "junta cores", você <b>coloca peças no lugar</b>. A aresta branca e vermelha só tem um lugar certo: entre o centro branco e o centro vermelho.</p>
+<p>Arraste o cubo para olhar todos os lados.</p>`,
+      demo: [{ m: "R L' U D' F B'", c: 'As faces giram, mas os centros continuam no mesmo lugar.' }, { m: "B F' D U' L R'", c: 'Desfazendo: o cubo volta ao começo.' }],
+      ex: [
+        { t: 'quiz', q: 'Quantas cores tem uma aresta?', o: ['1', '2', '3'], a: 1, why: 'Aresta tem 2 cores, canto tem 3 e centro tem 1.' },
+        { t: 'quiz', q: 'Qual cor fica do lado oposto ao branco?', o: ['Amarelo', 'Azul', 'Vermelho'], a: 0, why: 'Branco e amarelo são sempre opostos.' },
+        { t: 'quiz', q: 'Onde é o lugar certo da aresta verde e laranja?', o: ['Entre o centro verde e o centro laranja', 'Em qualquer lugar da face verde', 'Num canto'], a: 0, why: 'Cada peça tem um único lugar, definido pelos centros das cores dela.' },
+        { t: 'quiz', q: 'Quando você gira uma face, o centro dela…', o: ['Gira no lugar, mas não sai de onde está', 'Vai para outra face', 'Troca com uma aresta'], a: 0, why: 'Os centros são fixos. Por isso servem de referência.' },
+      ],
+    },
+    {
+      id: 'not1', mod: 'm1', title: 'Notação: R, L e U', short: 'A língua dos algoritmos',
+      body: `<p>Segure o cubo com o <b>amarelo em cima</b> e o <b>verde de frente</b>. Na maioria dos cubos, o laranja fica à direita e o vermelho à esquerda. Todas as lições usam essa posição.</p>
+<p>Cada letra é uma face: <b>R</b> (direita), <b>L</b> (esquerda), <b>U</b> (cima). A letra sozinha gira a face 90° no sentido horário, como se você estivesse olhando de frente para ela.</p>
+<ul><li><b>R</b>: a face direita sobe (a parte da frente vai para cima).</li>
+<li><b>L</b>: a face esquerda desce (a parte da frente vai para baixo).</li>
+<li><b>U</b>: a face de cima gira para a esquerda (a frente vai para a esquerda).</li></ul>
+<p>O apóstrofo inverte o sentido: <b>R'</b> desce, <b>L'</b> sobe, <b>U'</b> gira para a direita. O <b>2</b> é meia volta: <b>R2</b> é o mesmo que R R.</p>`,
+      demo: [{ m: 'R', c: 'R: a direita sobe.' }, { m: "R'", c: "R': a direita desce." }, { m: 'L', c: 'L: a esquerda desce.' }, { m: "L'", c: "L': a esquerda sobe." }, { m: 'U', c: 'U: o topo vai para a esquerda.' }, { m: "U'", c: "U': o topo vai para a direita." }, { m: 'R2', c: 'R2: meia volta.' }],
+      ex: [
+        { t: 'alg', q: 'Faça R', alg: 'R' },
+        { t: 'alg', q: "Agora faça U'", alg: "U'" },
+        { t: 'quiz', q: "No R', a face direita…", o: ['Desce', 'Sobe', 'Gira para a esquerda'], a: 0, why: "R sobe, então R' (o inverso) desce." },
+        { t: 'alg', q: 'Faça L e depois U', alg: 'L U' },
+        { t: 'alg', q: 'Faça R2 (dois toques em R)', alg: 'R2' },
+      ],
+    },
+    {
+      id: 'not2', mod: 'm1', title: 'Notação: F, D, B e y', short: 'As outras faces',
+      body: `<p><b>F</b> é a frente: gira no sentido horário, como os ponteiros de um relógio que você está olhando.</p>
+<p><b>D</b> é a face de baixo. Olhando de frente, no <b>D</b> a fileira de baixo vai para a <b>direita</b>.</p>
+<p><b>B</b> é a face de trás. Olhando de frente, no <b>B</b> a parte de cima de trás vai para a <b>esquerda</b>.</p>
+<p>Truque: olhando de frente, faces opostas giram em sentidos opostos. U e D, R e L, F e B.</p>
+<p><b>y</b> não é uma face: é girar o <b>cubo inteiro</b> na mão, no mesmo sentido do U. Serve para trazer outro lado para a frente.</p>`,
+      demo: [{ m: 'F', c: 'F: a frente gira no sentido horário.' }, { m: "F'", c: "F': anti-horário." }, { m: 'D', c: 'D: a fileira de baixo vai para a direita.' }, { m: "D'", c: '' }, { m: 'B', c: 'B: o topo de trás vai para a esquerda.' }, { m: "B'", c: '' }, { m: 'y', c: 'y: o cubo inteiro gira. Agora o laranja está de frente.' }, { m: "y'", c: '' }],
+      ex: [
+        { t: 'alg', q: 'Faça F', alg: 'F' },
+        { t: 'quiz', q: 'Olhando de frente, no D a fileira de baixo vai para…', o: ['A direita', 'A esquerda', 'Cima'], a: 0, why: 'D gira no sentido contrário do U quando visto de frente.' },
+        { t: 'alg', q: 'Faça D', alg: 'D' },
+        { t: 'alg', q: "Faça B'", alg: "B'" },
+        { t: 'alg', q: "Faça y e depois F2", alg: 'y F2' },
+      ],
+    },
+    {
+      id: 'desfazer', mod: 'm1', title: 'Desfazer e repetir', short: 'Inversos e o "sexy move"',
+      body: `<p>Todo movimento tem um inverso: <b>R'</b> desfaz <b>R</b>, e <b>U2</b> desfaz <b>U2</b>.</p>
+<p>Para desfazer uma <b>sequência</b>, faça os inversos <b>de trás para frente</b>. O inverso de <b>R U</b> é <b>U' R'</b>, como tirar sapato e meia: o último a entrar é o primeiro a sair.</p>
+<p>Repetir uma sequência curta sempre acaba voltando ao começo. <b>R U R' U'</b> repetido 6 vezes devolve o cubo resolvido. Essa sequência, apelidada de "sexy move", é a mais usada no método iniciante.</p>`,
+      demo: [{ m: SX, c: '1 vez' }, { m: SX, c: '2 vezes' }, { m: SX, c: '3 vezes: parece tudo bagunçado' }, { m: SX, c: '4 vezes' }, { m: SX, c: '5 vezes' }, { m: SX, c: '6 vezes: resolvido de novo!' }],
+      ex: [
+        { t: 'goal', q: 'Embaralhei com R U. Desfaça.', setup: 'R U', goal: 'solved', spec: 'undo', sol: "U' R'" },
+        { t: 'goal', q: "Embaralhei com F R'. Desfaça.", setup: "F R'", goal: 'solved', spec: 'undo', sol: "R F'" },
+        { t: 'alg', q: "Treine o sexy move: R U R' U'", alg: SX },
+        { t: 'goal', q: "Embaralhei com R U R' U'. Volte ao resolvido (pelo inverso ou repetindo).", setup: SX, goal: 'solved', spec: 'undo', sol: "U R U' R'" },
+      ],
+    },
+    {
+      id: 'margarida', mod: 'm2', title: 'A margarida', short: '4 arestas brancas em volta do amarelo',
+      body: `<p>O primeiro objetivo é a cruz branca. O caminho mais fácil é montar antes uma <b>margarida</b>: as 4 arestas brancas em volta do centro <b>amarelo</b>, com o branco virado para cima.</p>
+<p>Como levar uma aresta branca para cima:</p>
+<ul><li><b>Na camada do meio</b>: um giro só da face lateral (R, R', L, L'…) leva a aresta para cima.</li>
+<li><b>Embaixo, com o branco para baixo</b>: gire aquela face duas vezes (F2, R2…).</li>
+<li><b>Com o branco virado para o lado</b>: gire a face uma vez para jogar a aresta na camada do meio e siga o primeiro caso.</li></ul>
+<p>Antes de subir uma aresta, gire <b>U</b> para deixar <b>vazio</b> o lugar de cima onde ela vai chegar. Senão você empurra para fora uma pétala que já estava lá.</p>`,
+      demo: { setup: D0 + " R' F2", steps: [{ m: 'F2', c: 'Aresta embaixo com o branco para baixo: meia volta (F2) leva para cima.' }, { m: 'R', c: 'Aresta na camada do meio: um giro só (R) leva para cima. Margarida pronta.' }] },
+      ex: [
+        { t: 'goal', q: 'Complete a margarida: falta uma pétala.', setup: D0 + ' F2', goal: 'daisy', spec: 'daisy', sol: 'F2' },
+        { t: 'goal', q: 'Esta pétala caiu para a camada do meio. Suba de volta.', setup: D0 + " R'", goal: 'daisy', spec: 'daisy', sol: 'R' },
+        { t: 'goal', q: 'Cuidado: abra espaço com U antes de subir.', setup: D0 + ' F2 U', goal: 'daisy', spec: 'daisy', sol: "U' F2" },
+        { t: 'goal', q: 'Duas pétalas fora. Monte a margarida.', setup: D0 + " R' L", goal: 'daisy', spec: 'daisy', sol: "L' R" },
+      ],
+    },
+    {
+      id: 'cruz', mod: 'm2', title: 'A cruz branca', short: 'Da margarida para a cruz',
+      body: `<p>Com a margarida pronta, cada pétala vira um braço da cruz:</p>
+<ol><li>Olhe a cor <b>lateral</b> de uma pétala (a cor que não é branca).</li>
+<li>Gire <b>U</b> até essa cor ficar em cima do centro da mesma cor. Forma uma faixa vertical de uma cor só.</li>
+<li>Gire aquela face duas vezes (<b>F2</b>, <b>R2</b>…). A aresta desce com o branco para baixo.</li></ol>
+<p>Repita para as 4 pétalas. No fim, arraste o cubo para ver a base: cruz branca embaixo, cada aresta combinando com o centro do lado.</p>`,
+      demo: { setup: D0 + ' U', steps: [{ m: "U'", c: 'Gire U até a cor lateral da pétala da frente combinar com o centro verde.' }, { m: 'F2', c: 'F2: a aresta desce.' }, { m: 'R2', c: 'A pétala da direita já combina com o laranja: R2.' }, { m: 'B2', c: 'B2' }, { m: 'L2', c: 'L2: cruz branca pronta embaixo.' }] },
+      ex: [
+        { t: 'goal', q: 'Margarida pronta. Faça a cruz branca.', setup: D0 + ' U', goal: 'cross', spec: 'cross', sol: "U' F2 R2 B2 L2" },
+        { t: 'goal', q: 'Outra margarida. Alinhe cada pétala antes de descer.', setup: D0 + ' U2', goal: 'cross', spec: 'cross', sol: 'U2 F2 R2 B2 L2' },
+        { t: 'goal', q: 'Duas já desceram. Termine a cruz.', setup: "F2 R2 U'", goal: 'cross', spec: 'cross', sol: 'U R2 F2' },
+        { t: 'goal', q: 'Do começo: margarida e depois cruz.', setup: D0 + " U R' F2", goal: 'cross', spec: 'full' },
+      ],
+    },
+    {
+      id: 'cantos', mod: 'm2', title: 'Cantos brancos', short: "R U R' U' até descer",
+      body: `<p>O branco fica <b>embaixo</b>. Agora os 4 cantos brancos completam a primeira camada.</p>
+<ol><li>Ache um canto com branco na camada de <b>cima</b>.</li>
+<li>Veja as outras duas cores dele. Gire <b>U</b> até o canto ficar <b>bem em cima</b> do lugar dele. Use <b>y</b> para deixar esse lugar na <b>frente-direita</b>.</li>
+<li>Repita <b>R U R' U'</b> até o canto descer certo: <b>1 vez</b> se o branco aponta para a direita, <b>3</b> se aponta para cima, <b>5</b> se aponta para a frente.</li></ol>
+<p>Canto branco preso embaixo no lugar errado ou torcido? Deixe ele na frente-direita e faça <b>R U R' U'</b> uma vez. Ele sobe e você segue os passos.</p>`,
+      demo: { setup: "U R U' R' U", steps: [{ m: "U'", c: 'Gire U até o canto ficar em cima do lugar dele (frente-direita).' }, { m: SX, c: "Branco apontando para a direita: R U R' U' uma vez. Pronto." }] },
+      ex: [
+        { t: 'alg', q: "Treine: R U R' U'", alg: SX },
+        { t: 'goal', q: 'Branco para a direita: 1 vez.', setup: "U R U' R'", goal: 'f1l', spec: 'f1l', sol: SX },
+        { t: 'goal', q: 'Branco para cima: 3 vezes.', setup: "U R U' R' ".repeat(3).trim(), goal: 'f1l', spec: 'f1l', sol: (SX + ' ').repeat(3).trim() },
+        { t: 'goal', q: 'Alinhe com U antes.', setup: "U R U' R' U2", goal: 'f1l', spec: 'f1l', sol: 'U2 ' + SX },
+        { t: 'goal', q: 'Dois cantos fora. Use y para mudar de lado.', setup: CMinv("U R U' R' U' y' U R U' R' U' R U R' U' R U R' U' R U R' U' y"), goal: 'f1l', spec: 'f1l' },
+      ],
+    },
+    {
+      id: 'meio', mod: 'm3', title: 'Arestas do meio', short: 'Direita ou esquerda',
+      body: `<p>Primeira camada pronta. Agora as 4 arestas da camada do meio (as arestas sem amarelo).</p>
+<ol><li>Ache em cima uma aresta <b>sem amarelo</b>.</li>
+<li>Gire <b>U</b> até a cor da frente dela combinar com o centro da frente. Forma um "T" de cabeça para baixo.</li>
+<li>Olhe a cor de cima da aresta:
+<ul><li>Combina com o centro da <b>direita</b>: <b>${RA}</b></li>
+<li>Combina com o centro da <b>esquerda</b>: <b>${LA}</b></li></ul></li></ol>
+<p>Aresta presa no meio, no lugar errado ou invertida? Deixe ela na frente-direita e faça o algoritmo da direita uma vez. Ela sobe e você segue os passos.</p>`,
+      demo: { setup: CMinv(RA) + ' U', steps: [{ m: "U'", c: 'Gire U até a frente da aresta combinar com o centro verde.' }, { m: RA, c: 'A cor de cima é laranja, como o centro da direita: algoritmo da direita.' }] },
+      ex: [
+        { t: 'alg', q: 'Treine o algoritmo da direita', alg: RA },
+        { t: 'alg', q: 'Treine o algoritmo da esquerda', alg: LA },
+        { t: 'goal', q: 'Esta aresta vai para a direita.', setup: CMinv(RA), goal: 'f2l', spec: 'f2l', sol: RA },
+        { t: 'goal', q: 'Esta vai para a esquerda.', setup: CMinv(LA), goal: 'f2l', spec: 'f2l', sol: LA },
+        { t: 'goal', q: 'Alinhe com U antes de escolher o lado.', setup: CMinv(LA) + ' U2', goal: 'f2l', spec: 'f2l', sol: 'U2 ' + LA },
+        { t: 'goal', q: 'Aresta presa e invertida. Tire e recoloque.', setup: CMinv(RA + ' U2 ' + RA), goal: 'f2l', spec: 'f2l', sol: RA + ' U2 ' + RA },
+      ],
+    },
+    {
+      id: 'ycruz', mod: 'm4', title: 'Cruz amarela', short: "F R U R' U' F'",
+      body: `<p>Agora a camada do amarelo. Primeiro a cruz amarela: só as arestas, ignore os cantos.</p>
+<p>Algoritmo: <b>F R U R' U' F'</b></p>
+<p>Olhe o topo e veja o desenho que as arestas amarelas formam com o centro:</p>
+<ul><li><b>Linha</b>: deixe a linha <b>deitada</b> (esquerda-direita) e faça o algoritmo. Cruz pronta.</li>
+<li><b>L</b>: deixe o L apontando para <b>trás e para a esquerda</b> e faça o algoritmo. Vira uma linha deitada: faça de novo.</li>
+<li><b>Só o ponto</b>: faça o algoritmo uma vez. Aparece um L: siga o caso do L.</li></ul>`,
+      demo: { setup: CMinv("F R U R' U' F' F R U R' U' F'"), steps: [{ m: '', c: 'Este é o caso do L, já apontando para trás e para a esquerda.' }, { m: "F R U R' U' F'", c: 'Virou uma linha deitada.' }, { m: "F R U R' U' F'", c: 'De novo: cruz amarela!' }] },
+      ex: [
+        { t: 'alg', q: "Treine: F R U R' U' F'", alg: "F R U R' U' F'" },
+        { t: 'goal', q: 'Caso da linha.', setup: CMinv("F R U R' U' F'"), goal: 'ycross', spec: 'ycross', sol: "F R U R' U' F'" },
+        { t: 'goal', q: 'Caso do L. Posicione com U primeiro.', setup: CMinv("F R U R' U' F' F R U R' U' F'") + ' U', goal: 'ycross', spec: 'ycross', sol: "U' F R U R' U' F' F R U R' U' F'" },
+        { t: 'goal', q: 'Só o ponto.', setup: CMinv("F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'"), goal: 'ycross', spec: 'ycross', sol: "F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'" },
+      ],
+    },
+    {
+      id: 'yarestas', mod: 'm4', title: 'Arestas amarelas no lugar', short: "R U R' U R U2 R'",
+      body: `<p>A cruz está pronta, mas as cores laterais das arestas ainda não combinam com os centros.</p>
+<ol><li>Gire <b>U</b> até pelo menos 2 arestas combinarem com seus centros.</li>
+<li>Se as duas certas forem <b>vizinhas</b>: use <b>y</b> para deixar uma <b>atrás</b> e outra à <b>direita</b>. Faça <b>R U R' U R U2 R'</b> e depois <b>U</b>.</li>
+<li>Se forem <b>opostas</b> (frente e trás): faça o algoritmo uma vez. Vira o caso das vizinhas.</li></ol>`,
+      demo: { setup: CMinv("R U R' U R U2 R' U"), steps: [{ m: '', c: 'Olhe as arestas: a de trás e a da direita já combinam com os centros.' }, { m: "R U R' U R U2 R'", c: "R U R' U R U2 R'" }, { m: 'U', c: 'U: todas as arestas no lugar.' }] },
+      ex: [
+        { t: 'alg', q: "Treine: R U R' U R U2 R'", alg: "R U R' U R U2 R'" },
+        { t: 'goal', q: 'Vizinhas atrás e à direita.', setup: CMinv("R U R' U R U2 R' U"), goal: 'yedges', spec: 'yedges', sol: "R U R' U R U2 R' U" },
+        { t: 'goal', q: 'Ache as vizinhas e posicione.', setup: CMinv("R U R' U R U2 R' U") + " U y", goal: 'yedges', spec: 'yedges' },
+        { t: 'goal', q: 'Arestas opostas.', setup: "R U R' U R U2 R' U R U R' U R U2 R'", goal: 'yedges', spec: 'yedges' },
+      ],
+    },
+    {
+      id: 'ycantos', mod: 'm4', title: 'Cantos amarelos no lugar', short: "U R U' L' U R' U' L",
+      body: `<p>Agora os cantos de cima vão para o lugar certo, mesmo que ainda fiquem torcidos. Um canto está "no lugar" quando tem as três cores dos três centros em volta dele.</p>
+<ol><li>Procure um canto que já esteja no lugar. Use <b>y</b> para deixá-lo na <b>frente-direita</b>, em cima.</li>
+<li>Faça <b>U R U' L' U R' U' L</b>. Esse canto fica parado e os outros três trocam. Repita até os 4 estarem no lugar.</li>
+<li>Nenhum canto no lugar? Faça o algoritmo uma vez de qualquer posição e procure de novo.</li></ol>
+<p>Aqui não gire só o U: isso desalinha as arestas que você acabou de acertar. Gire o cubo inteiro com y.</p>`,
+      demo: { setup: CMinv("U R U' L' U R' U' L"), steps: [{ m: '', c: 'O canto da frente-direita já está no lugar (tem verde, laranja e amarelo).' }, { m: "U R U' L' U R' U' L", c: 'Os outros três giram para o lugar.' }] },
+      ex: [
+        { t: 'alg', q: "Treine: U R U' L' U R' U' L", alg: "U R U' L' U R' U' L" },
+        { t: 'goal', q: 'O canto certo já está na frente-direita.', setup: CMinv("U R U' L' U R' U' L"), goal: 'ycorners', spec: 'ycorners', sol: "U R U' L' U R' U' L" },
+        { t: 'goal', q: 'Ache o canto certo e use y.', setup: CMinv("y U R U' L' U R' U' L y'"), goal: 'ycorners', spec: 'ycorners' },
+      ],
+    },
+    {
+      id: 'orientar', mod: 'm4', title: 'Orientar os cantos', short: "R' D' R D",
+      body: `<p>Último passo! Os cantos estão no lugar, só falta virar o amarelo para cima.</p>
+<ol><li>Segure o cubo com um canto torcido na <b>frente-direita</b>, em cima.</li>
+<li>Repita <b>R' D' R D</b> até o amarelo desse canto ficar para cima (2 ou 4 vezes).</li>
+<li>Gire só o <b>U</b> para trazer o próximo canto torcido para a frente-direita. <b>Não gire o cubo inteiro.</b></li>
+<li>Quando todos estiverem amarelos em cima, gire U para acertar.</li></ol>
+<p>No meio do caminho as camadas de baixo ficam bagunçadas. É normal: elas voltam sozinhas no final.</p>`,
+      demo: { setup: "R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'", steps: [{ m: "R' D' R D R' D' R D", c: "Canto torcido na frente-direita: R' D' R D duas vezes. Ele fica amarelo em cima e o resto parece bagunçado." }, { m: "U'", c: 'Só o U traz o próximo canto torcido.' }, { m: "R' D' R D R' D' R D R' D' R D R' D' R D", c: 'Este precisa de 4 vezes.' }, { m: 'U', c: 'U para acertar: resolvido!' }] },
+      ex: [
+        { t: 'alg', q: "Treine: R' D' R D", alg: "R' D' R D" },
+        { t: 'goal', q: 'Um canto torcido. Resolva.', setup: "R' D' R D R' D' R D R' D' R D R' D' R D U R' D' R D R' D' R D U'", goal: 'solved', spec: 'orient' },
+        { t: 'goal', q: 'Dois cantos torcidos.', setup: "U R' D' R D R' D' R D U2 R' D' R D R' D' R D R' D' R D R' D' R D U", goal: 'solved', spec: 'orient' },
+      ],
+    },
+    {
+      id: 'completa', mod: 'm4', title: 'Resolução completa', short: 'As 7 etapas juntas',
+      body: `<p>Agora junte tudo, na ordem:</p>
+<ol><li><b>Margarida e cruz branca</b></li>
+<li><b>Cantos brancos</b>: R U R' U'</li>
+<li><b>Segunda camada</b>: ${RA} / ${LA}</li>
+<li><b>Cruz amarela</b>: F R U R' U' F'</li>
+<li><b>Arestas amarelas</b>: R U R' U R U2 R'</li>
+<li><b>Cantos no lugar</b>: U R U' L' U R' U' L</li>
+<li><b>Orientar cantos</b>: R' D' R D</li></ol>
+<p>Travou? Toque em <b>Dica</b>: o app diz em que etapa você está e qual o próximo passo.</p>`,
+      ex: [
+        { t: 'goal', q: 'Cubo embaralhado. Resolva até o fim, etapa por etapa.', setup: 'random', goal: 'solved', spec: 'full' },
+        { t: 'real', q: 'Agora no seu cubo de verdade: embaralhe e resolva. Se travar, use o Resolvedor.' },
+      ],
+    },
+    {
+      id: 'cfop', mod: 'm5', title: 'O que muda no CFOP', short: 'Cruz, F2L, OLL e PLL',
+      body: `<p>O método de camadas sempre resolve, mas gasta muitos movimentos. O <b>CFOP</b>, usado pela maioria dos speedcubers, tem 4 fases:</p>
+<ul><li><b>Cruz</b>: direto embaixo, sem margarida, de preferência em até 8 movimentos.</li>
+<li><b>F2L</b>: as duas primeiras camadas juntas, inserindo canto e aresta ao mesmo tempo (4 pares).</li>
+<li><b>OLL</b>: deixa toda a face de cima amarela.</li>
+<li><b>PLL</b>: coloca as peças da última camada no lugar.</li></ul>
+<p>Comece pela versão "2 olhares" de OLL e PLL: poucos algoritmos, e alguns você já conhece.</p>`,
+      ex: [
+        { t: 'quiz', q: 'Qual fase deixa a face de cima toda amarela?', o: ['OLL', 'PLL', 'F2L'], a: 0, why: 'OLL orienta (vira o amarelo para cima); PLL permuta (posiciona).' },
+        { t: 'quiz', q: 'O que o F2L insere de uma vez?', o: ['Um canto e uma aresta juntos', 'Só cantos', 'A cruz inteira'], a: 0, why: 'Canto + aresta formam um par, que entra no lugar de uma vez.' },
+        { t: 'goal', q: 'Cruz direto embaixo, sem margarida.', setup: "R' F L D", goal: 'cross', spec: 'crossd', sol: "D' L' F' R" },
+      ],
+    },
+    {
+      id: 'f2l', mod: 'm5', title: 'F2L: os pares', short: 'Canto + aresta de uma vez',
+      body: `<p>No F2L você junta o canto branco com a aresta do meio que vai ao lado dele e insere os dois de uma vez. Os casos básicos, todos para o lugar da frente-direita:</p>
+<ul><li><b>R U R'</b>: canto em cima à frente-direita com o branco para a direita; aresta em cima, atrás.</li>
+<li><b>F' U' F</b>: canto em cima à frente-direita com o branco para a frente; aresta em cima, à esquerda.</li>
+<li><b>U R U' R'</b>: canto com o branco para a frente e a aresta logo à direita dele, em cima.</li>
+<li><b>U' F' U F</b>: canto com o branco para a direita e a aresta logo à frente dele, em cima.</li></ul>
+<p>A ideia geral: use U, R e F para deixar o par em um desses formatos e insira.</p>`,
+      ex: [
+        { t: 'goal', q: "Caso R U R'", setup: CMinv("R U R'"), goal: 'f2l', spec: 'pairs', sol: "R U R'" },
+        { t: 'goal', q: "Caso F' U' F", setup: CMinv("F' U' F"), goal: 'f2l', spec: 'pairs', sol: "F' U' F" },
+        { t: 'goal', q: "Caso U R U' R'", setup: CMinv("U R U' R'"), goal: 'f2l', spec: 'pairs', sol: "U R U' R'" },
+        { t: 'goal', q: "Caso U' F' U F", setup: CMinv("U' F' U F"), goal: 'f2l', spec: 'pairs', sol: "U' F' U F" },
+        { t: 'goal', q: 'Branco para cima: junte e insira.', setup: CMinv("R U2 R' U' R U R'"), goal: 'f2l', spec: 'pairs', sol: "R U2 R' U' R U R'" },
+      ],
+    },
+    {
+      id: 'oll', mod: 'm5', title: 'OLL em 2 olhares', short: 'Sune e Antisune',
+      body: `<p><b>Olhar 1</b>: a cruz amarela, que você já sabe (F R U R' U' F').</p>
+<p><b>Olhar 2</b>: os cantos amarelos. Os casos mais comuns têm um canto só com amarelo em cima:</p>
+<ul><li><b>Sune</b>: <b>R U R' U R U2 R'</b>. Canto amarelo na frente-esquerda; o canto da frente-direita mostra o amarelo para a frente.</li>
+<li><b>Antisune</b>: <b>R U2 R' U' R U' R'</b>. Canto amarelo atrás à direita; o canto da frente-direita mostra o amarelo para a direita.</li></ul>
+<p>Outro caso? Faça o Sune com qualquer posição e olhe de novo até cair num desses dois. Depois, aprenda os outros 5 casos um por vez.</p>`,
+      ex: [
+        { t: 'alg', q: 'Treine o Sune', alg: "R U R' U R U2 R'" },
+        { t: 'alg', q: 'Treine o Antisune', alg: "R U2 R' U' R U' R'" },
+        { t: 'goal', q: 'Caso Sune.', setup: CMinv("R U R' U R U2 R'"), goal: 'oll', spec: 'oll', sol: "R U R' U R U2 R'" },
+        { t: 'goal', q: 'Caso Antisune. Posicione com U.', setup: CMinv("R U2 R' U' R U' R'") + ' U', goal: 'oll', spec: 'oll', sol: "U' R U2 R' U' R U' R'" },
+      ],
+    },
+    {
+      id: 'pll', mod: 'm5', title: 'PLL em 2 olhares', short: 'Faróis e arestas',
+      body: `<p><b>Olhar 1: cantos.</b> Procure "faróis": dois cantos com a mesma cor lado a lado numa face lateral.</p>
+<ul><li>Com faróis: deixe-os <b>atrás</b>, faça <b>R' F R' B2 R F' R' B2 R2</b> e gire U para acertar.</li>
+<li>Sem faróis: faça o mesmo algoritmo uma vez e eles aparecem.</li></ul>
+<p><b>Olhar 2: arestas.</b></p>
+<ul><li>Uma face com a fileira de cima completa? Deixe ela <b>atrás</b> e faça <b>Ua</b>: R U' R U R U R U' R' U' R2. Se não resolver, faça de novo (2 Ua equivalem ao Ub).</li>
+<li>Nenhuma face completa: <b>H</b> (M2 U M2 U2 M2 U M2) se as trocas forem opostas, <b>Z</b> (M' U M2 U M2 U M' U2 M2) se forem vizinhas.</li></ul>
+<p><b>M</b> é a fatia do meio, girando no mesmo sentido do L.</p>`,
+      ex: [
+        { t: 'alg', q: 'Treine o algoritmo dos cantos', alg: "R' F R' B2 R F' R' B2 R2" },
+        { t: 'alg', q: 'Treine o Ua', alg: "R U' R U R U R U' R' U' R2" },
+        { t: 'goal', q: 'Faróis atrás: cantos e depois arestas.', setup: CMinv("R' F R' B2 R F' R' B2 R2"), goal: 'solved', spec: 'pll', sol: "R' F R' B2 R F' R' B2 R2" },
+        { t: 'goal', q: 'Barra completa atrás: Ua ou Ub.', setup: CMinv("R U' R U R U R U' R' U' R2"), goal: 'solved', spec: 'pll', sol: "R U' R U R U R U' R' U' R2" },
+        { t: 'alg', q: 'Treine o H', alg: 'M2 U M2 U2 M2 U M2' },
+      ],
+    },
+    {
+      id: 'treino', mod: 'm5', title: 'Treino e próximos passos', short: 'Inspeção, média de 5, metas',
+      body: `<p>Daqui em diante, evoluir é repetir com foco:</p>
+<ul><li><b>Inspeção</b>: em competições você tem 15 segundos para olhar o cubo antes de começar. Use para planejar a cruz.</li>
+<li><b>Média de 5</b>: faça 5 tempos, descarte o melhor e o pior, e tire a média dos 3 do meio. É assim que as competições oficiais medem.</li>
+<li><b>Olhar à frente</b>: enquanto insere um par do F2L, já procure o próximo.</li>
+<li><b>Metas</b>: resolver sem consultar, abaixo de 2 minutos, abaixo de 1 minuto, e abaixo de 30 segundos com CFOP completo.</li></ul>
+<p>A aba <b>Praticar</b> tem cronômetro com inspeção e média de 5.</p>`,
+      ex: [
+        { t: 'quiz', q: 'Tempos: 40, 35, 52, 38, 45 s. Qual a média de 5?', o: ['41 s', '42 s', '38 s'], a: 0, why: 'Descarta 35 e 52. Média de 40, 38 e 45 = 41 s.' },
+        { t: 'quiz', q: 'Para que serve a inspeção?', o: ['Planejar a cruz antes de começar', 'Embaralhar o cubo', 'Lubrificar o cubo'], a: 0, why: 'São 15 s para olhar o cubo sem girar e planejar o início.' },
+        { t: 'real', q: 'Faça 5 tempos no Praticar e anote sua média.' },
+      ],
+    },
+  ];
+  function CMinv(a) {
+    const CM = root.CM || require('./model.js');
+    return CM.invert(a).join(' ');
+  }
+  const api = { MODS, L };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.LESSONS = api;
+})(this);
+
+</script>
+<script>
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const COL = { U: '#ffd500', R: '#ff5800', F: '#009e60', D: '#ffffff', L: '#c41e3a', B: '#0051ba', X: '#5d626b' };
+const CNAME = { U: 'amarelo', R: 'laranja', F: 'verde', D: 'branco', L: 'vermelho', B: 'azul' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cubo-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cubo-' + k, JSON.stringify(v)); } catch (e) {} },
+};
+const DESC = { R: ['a direita sobe', 'a direita desce'], L: ['a esquerda desce', 'a esquerda sobe'], U: ['o topo vai para a esquerda', 'o topo vai para a direita'], D: ['a base vai para a direita', 'a base vai para a esquerda'], F: ['a frente gira no sentido horário', 'a frente gira no sentido anti-horário'], B: ['a face de trás: o topo vai para a esquerda', 'a face de trás: o topo vai para a direita'], M: ['a fatia do meio desce', 'a fatia do meio sobe'], E: ['a fatia do meio vai para a direita', 'a fatia do meio vai para a esquerda'], S: ['a fatia do meio gira como o F', 'a fatia do meio gira como o F\''], x: ['vire o cubo inteiro para cima', 'vire o cubo inteiro para baixo'], y: ['gire o cubo inteiro para a esquerda', 'gire o cubo inteiro para a direita'], z: ['incline o cubo inteiro para a direita', 'incline o cubo inteiro para a esquerda'] };
+function say(m) {
+  const d = DESC[m[0]]; if (!d) return m;
+  return m.endsWith('2') ? d[0] + ' (meia volta)' : m.endsWith("'") ? d[1] : d[0];
+}
+
+// ---------------- 3D ----------------
+const V = (() => {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:absolute;inset:0';
+  const mvEl = document.createElement('div'); mvEl.className = 'mv';
+  const capEl = document.createElement('div'); capEl.className = 'cap';
+  const dragEl = document.createElement('div'); dragEl.className = 'drag'; dragEl.textContent = 'arraste para girar';
+  let ok = true, renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { ok = false; }
+  if (!ok) { el.innerHTML = '<p class="cap" style="top:40%">Seu navegador não conseguiu abrir o 3D.</p>'; }
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const root = new THREE.Group(); scene.add(root);
+  // mesmo visual na r128 (cdnjs) e em versões novas
+  if (THREE.ColorManagement) { if ('enabled' in THREE.ColorManagement) THREE.ColorManagement.enabled = false; else THREE.ColorManagement.legacyMode = true; }
+  if (ok) { if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.LinearSRGBColorSpace; if ('useLegacyLights' in renderer) renderer.useLegacyLights = true; }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a92, 1.0));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.35); dl.position.set(4, 6, 8); scene.add(dl);
+  const home = { x: 0.48, y: -0.62 };
+  root.rotation.set(home.x, home.y, 0);
+  if (ok) { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(renderer.domElement); }
+  el.append(mvEl, capEl, dragEl);
+  // peças
+  const rr = (w, r) => { const s = new THREE.Shape(), h = w / 2; s.moveTo(-h + r, -h); s.lineTo(h - r, -h); s.quadraticCurveTo(h, -h, h, -h + r); s.lineTo(h, h - r); s.quadraticCurveTo(h, h, h - r, h); s.lineTo(-h + r, h); s.quadraticCurveTo(-h, h, -h, h - r); s.lineTo(-h, -h + r); s.quadraticCurveTo(-h, -h, -h + r, -h); return new THREE.ShapeGeometry(s, 5); };
+  const sg = rr(0.86, 0.13), bg = new THREE.BoxGeometry(0.97, 0.97, 0.97), bm = new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: 0.55 });
+  const cubies = [], stickers = [];
+  const key = (p) => p.join(',');
+  const byPos = {};
+  CM.G.forEach((g, i) => { (byPos[key(g.p)] = byPos[key(g.p)] || []).push(i); });
+  for (const k in byPos) {
+    const p = k.split(',').map(Number);
+    const c = new THREE.Group(); c.position.set(p[0], p[1], p[2]); c.userData.p = p;
+    c.add(new THREE.Mesh(bg, bm));
+    for (const i of byPos[k]) {
+      const n = CM.G[i].n;
+      const m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.38 }));
+      m.position.set(n[0] * 0.488, n[1] * 0.488, n[2] * 0.488);
+      if (n[2] === -1) m.rotation.y = Math.PI; else if (n[0] === 1) m.rotation.y = Math.PI / 2; else if (n[0] === -1) m.rotation.y = -Math.PI / 2; else if (n[1] === 1) m.rotation.x = -Math.PI / 2; else if (n[1] === -1) m.rotation.x = Math.PI / 2;
+      m.userData.i = i; c.add(m); stickers.push(m);
+    }
+    root.add(c); cubies.push(c);
+  }
+  // centro escondido
+  let state = CM.solved();
+  let dirty = true, spin = false, anim = null, raf = 0;
+  const paint = () => { for (const m of stickers) m.material.color.set(COL[state[m.userData.i]] || COL.X); dirty = true; };
+  paint();
+  const loop = (t) => {
+    raf = 0;
+    if (anim) {
+      const k = Math.min(1, (t - anim.t0) / anim.dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      anim.pivot.rotation[anim.ax] = anim.ang * e; dirty = true;
+      if (k >= 1) finish();
+    }
+    if (spin && !dragging) { root.rotation.y += 0.004; dirty = true; }
+    if (dirty && ok && el.isConnected) { renderer.render(scene, cam); dirty = false; }
+    if (anim || spin || queue.length) raf = requestAnimationFrame(loop);
+  };
+  const kick = () => { dirty = true; if (!raf) raf = requestAnimationFrame(loop); };
+  // fila de movimentos
+  let queue = [], speed = 260;
+  function start() {
+    if (anim || !queue.length) return;
+    const job = queue[0];
+    const m = job.m, b = CM.BASE[m[0]];
+    if (!b) { queue.shift(); job.done && job.done(); return start(); }
+    const t = CM.turns(m), [ax, layers, q] = b;
+    const pivot = new THREE.Group(); root.add(pivot);
+    const AX = { x: 0, y: 1, z: 2 };
+    for (const c of cubies) if (layers.includes(c.userData.p[AX[ax]])) pivot.add(c);
+    anim = { job, pivot, ax, ang: (q * (t === 3 ? -1 : t) * Math.PI) / 2, t0: performance.now(), dur: (job.dur || speed) * (t === 2 ? 1.45 : 1) };
+    if (job.label !== false) mvEl.textContent = m;
+    kick();
+  }
+  function finish() {
+    const { job, pivot } = anim;
+    pivot.rotation.set(0, 0, 0);
+    for (const c of [...pivot.children]) root.add(c);
+    root.remove(pivot);
+    anim = null; queue.shift();
+    state = CM.apply(state, [job.m]); paint();
+    job.done && job.done();
+    if (!queue.length) setTimeout(() => { if (!queue.length && !anim) mvEl.textContent = ''; }, 500);
+    start();
+  }
+  function play(moves, opt = {}) {
+    const list = typeof moves === 'string' ? CM.parse(moves) : moves;
+    return new Promise((res) => {
+      if (!list.length) return res();
+      list.forEach((m, k) => queue.push({ m, dur: opt.dur, done: k === list.length - 1 ? res : opt.each ? () => opt.each(k) : null }));
+      if (opt.each) queue[queue.length - 1].done = () => { opt.each(list.length - 1); res(); };
+      start();
+    });
+  }
+  function stop() {
+    if (anim) { const { pivot } = anim; pivot.rotation.set(0, 0, 0); for (const c of [...pivot.children]) root.add(c); root.remove(pivot); anim = null; }
+    queue = []; mvEl.textContent = '';
+  }
+  function set(s) { stop(); state = s.slice(); paint(); kick(); }
+  // arrastar
+  let dragging = false, lx = 0, ly = 0;
+  el.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); dragEl.style.display = 'none'; });
+  el.addEventListener('pointermove', (e) => { if (!dragging) return; root.rotation.y += (e.clientX - lx) * 0.01; root.rotation.x = Math.max(-1.3, Math.min(1.3, root.rotation.x + (e.clientY - ly) * 0.01)); lx = e.clientX; ly = e.clientY; kick(); });
+  const up = () => { dragging = false; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('dblclick', () => { root.rotation.set(home.x, home.y, 0); kick(); });
+  // tamanho
+  const ro = new ResizeObserver(() => {
+    const w = el.clientWidth, h = el.clientHeight; if (!w || !h || !ok) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h;
+    const half = 2.95, tf = Math.tan((15 * Math.PI) / 180);
+    cam.position.set(0, 0, Math.max(half / tf, half / (tf * cam.aspect)));
+    cam.updateProjectionMatrix(); dirty = true; kick();
+  });
+  ro.observe(el);
+  return {
+    el, get state() { return state; }, set, play, stop, kick,
+    get busy() { return !!anim || queue.length > 0; },
+    mount(slot) { slot.appendChild(el); capEl.textContent = ''; mvEl.textContent = ''; kick(); },
+    cap(t) { capEl.textContent = t || ''; },
+    spin(v) { spin = v; kick(); },
+    view() { root.rotation.set(home.x, home.y, 0); kick(); },
+  };
+})();
+
+// ---------------- teclado de movimentos ----------------
+const BASEPAD = ['R', "R'", 'L', "L'", 'U', "U'", 'D', "D'", 'F', "F'", 'B', "B'", 'y', "y'"];
+function makePad(box, onMove, extra = []) {
+  const all = BASEPAD.concat(extra.filter((m) => !BASEPAD.includes(m)));
+  box.innerHTML = all.map((m) => `<button data-m="${esc(m)}" aria-label="Movimento ${esc(m)}">${esc(m)}</button>`).join('');
+  box.onclick = (e) => { const b = e.target.closest('button'); if (b) onMove(b.dataset.m, b); };
+}
+const shake = (b) => { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); };
+const chips = (list, cur = -1) => list.map((m, i) => `<span class="chip${i < cur ? ' done' : i === cur ? ' cur' : ''}">${esc(m)}</span>`).join('');
+function scramble(n = 20) {
+  const out = []; let last = '', lastAx = '', prevAx = '';
+  const ax = { R: 'x', L: 'x', U: 'y', D: 'y', F: 'z', B: 'z' };
+  while (out.length < n) {
+    const f = 'URFDLB'[(Math.random() * 6) | 0];
+    if (f === last || (ax[f] === lastAx && ax[f] === prevAx)) continue;
+    out.push(f + ['', "'", '2'][(Math.random() * 3) | 0]);
+    prevAx = lastAx; lastAx = ax[f]; last = f;
+  }
+  return out;
+}
+// simplifica movimentos seguidos da mesma face
+function simplify(list) {
+  const out = [];
+  const q = (m) => CM.turns(m) % 4;
+  for (const m of list) {
+    const top = out[out.length - 1];
+    if (top && top[0] === m[0]) {
+      const t = (q(top) + q(m)) % 4; out.pop();
+      if (t) out.push(m[0] + (t === 1 ? '' : t === 2 ? '2' : "'"));
+    } else out.push(m);
+  }
+  return out;
+}
+
+// ---------------- resolvedor (worker) ----------------
+const Solver = (() => {
+  let w = null, ready = null, n = 0; const wait = {};
+  let fallback = false;
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); }); }
+  function init() {
+    if (ready) return ready;
+    ready = new Promise((res) => {
+      try {
+        w = new Worker('solver-worker.js');
+        w.onmessage = (e) => { const d = e.data; if (d.cmd === 'ready') res(); else if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+        w.onerror = () => { w = null; fallback = true; res(goMain()); };
+        w.postMessage({ cmd: 'init' });
+      } catch (e) { fallback = true; res(goMain()); }
+    });
+    return ready;
+  }
+  async function goMain() {
+    await loadScript('cube.js'); await loadScript('solve.js');
+    await new Promise((r) => setTimeout(r, 30));
+    window.Cube.initSolver();
+  }
+  async function solve(state) {
+    // letras relativas aos centros
+    const map = {}; 'URFDLB'.split('').forEach((f, k) => (map[state[k * 9 + 4]] = f));
+    const str = state.map((c) => map[c]).join('');
+    await init();
+    if (!fallback) return new Promise((res) => { const id = ++n; wait[id] = res; w.postMessage({ cmd: 'solve', id, str }); });
+    try {
+      const c = window.Cube.fromString(str);
+      if (c.asString() !== str || new Set(c.cp).size !== 8 || new Set(c.ep).size !== 12 || c.co.reduce((a, b) => a + b, 0) % 3 || c.eo.reduce((a, b) => a + b, 0) % 2) return { error: 'invalid' };
+      const par = (a) => { let p = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i] > a[j]) p ^= 1; return p; };
+      if (par(c.cp) !== par(c.ep)) return { error: 'invalid' };
+      return { sol: c.solve() || '' };
+    } catch (e) { return { error: 'invalid' }; }
+  }
+  return { init, solve };
+})();
+
+// ---------------- dados ----------------
+const { MODS, L } = LESSONS;
+const prog = store.get('prog', { done: {} });
+const isDone = (id) => !!prog.done[id];
+const nextLesson = () => L.find((l) => !isDone(l.id)) || null;
+const modOf = (l) => MODS.find((m) => m.id === l.mod);
+const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+function seeded(seed) { let s = seed % 2147483647; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// ---------------- trilha ----------------
+function renderTrilha() {
+  const n = L.filter((l) => isDone(l.id)).length;
+  $('#pbar').style.width = Math.round((n / L.length) * 100) + '%';
+  $('#ptxt').textContent = `${n} de ${L.length} lições concluídas`;
+  const nx = nextLesson();
+  const doneL = L.filter((l) => isDone(l.id) && l.ex.some((e) => e.t !== 'real'));
+  let h = '';
+  if (nx) h += `<div class="tcard"><small>Lição de hoje · ${esc(modOf(nx).name)}</small><h3>${esc(nx.title)}</h3><span class="small">${esc(nx.short)}</span><button class="btn" data-open="${nx.id}">${n ? 'Continuar' : 'Começar'}</button></div>`;
+  else h += `<div class="tcard"><small>Trilha completa</small><h3>Você passou por todas as lições</h3><span class="small">Agora é treino: revisões e cronômetro.</span><button class="btn" data-go="praticar">Ir para o treino</button></div>`;
+  if (doneL.length) h += `<div class="tcard"><small>Revisão do dia</small><h3>3 exercícios do que você já viu</h3><span class="small">Muda a cada dia. Ajuda a fixar os algoritmos.</span><button class="btn sec" data-open="revisao">Revisar</button></div>`;
+  h += `<div class="tcard"><small>No cubo de verdade</small><h3>${n >= 13 ? 'Uma resolução completa, cronometrada' : 'Repita no seu cubo o que viu aqui'}</h3><span class="small">${n >= 13 ? 'Use o cronômetro do Praticar.' : 'Cada algoritmo que você toca aqui, faça também com as mãos.'}</span>${n >= 13 ? '<button class="btn sec" data-go="praticar">Cronômetro</button>' : ''}</div>`;
+  $('#today').innerHTML = h;
+  $('#path').innerHTML = MODS.map((m) => `<div class="mod"><span style="background:${m.color}"></span><h2>${esc(m.name)}</h2></div><div class="path">${L.filter((l) => l.mod === m.id).map((l) => {
+    const k = L.indexOf(l) + 1, d = isDone(l.id);
+    return `<button class="les${d ? ' done' : ''}${nx && nx.id === l.id ? ' next' : ''}" data-open="${l.id}"><span class="sq" style="background:${m.color};${m.id === 'm1' || m.id === 'm3' || m.id === 'm2' ? 'color:#fff' : ''}">${d ? '✓' : k}</span><span><b>${esc(l.title)}</b><small>${esc(l.short)}</small></span><span class="st">${d ? 'feita' : nx && nx.id === l.id ? 'próxima' : ''}</span></button>`;
+  }).join('')}</div>`).join('');
+}
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'); if (o) { location.hash = 'licao-' + o.dataset.open; return; }
+  const g = e.target.closest('[data-go]'); if (g) location.hash = g.dataset.go;
+});
+
+// ---------------- lição ----------------
+let LS = null; // estado da lição aberta
+function openLesson(id) {
+  let les;
+  if (id === 'revisao') {
+    const rnd = seeded(today());
+    const pool = []; L.filter((l) => isDone(l.id)).forEach((l) => l.ex.forEach((e) => e.t !== 'real' && pool.push(e)));
+    const pick = []; while (pool.length && pick.length < 3) pick.push(pool.splice((rnd() * pool.length) | 0, 1)[0]);
+    les = { id: 'revisao', title: 'Revisão do dia', ex: pick, review: true };
+  } else les = L.find((l) => l.id === id);
+  if (!les) { location.hash = 'trilha'; return; }
+  LS = { les, step: les.review ? 1 : 0 };
+  $('#v-licao').hidden = false; document.body.style.overflow = 'hidden';
+  $('#ltitle').textContent = les.title;
+  V.spin(false); V.mount($('#slot-licao')); V.view(); V.set(CM.solved());
+  renderStep();
+}
+function closeLesson() { V.stop(); LS = null; $('#v-licao').hidden = true; document.body.style.overflow = ''; }
+$('#lclose').onclick = () => { location.hash = 'trilha'; };
+function dots() {
+  const n = LS.les.ex.length + (LS.les.review ? 0 : 1);
+  const off = LS.les.review ? 1 : 0;
+  $('#ldots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i + off < LS.step ? 'on' : i + off === LS.step ? 'cur' : ''}"></i>`).join('');
+}
+function demoSpec(les) {
+  if (!les.demo) return null;
+  if (Array.isArray(les.demo)) return { setup: '', steps: les.demo };
+  return les.demo;
+}
+function renderStep() {
+  dots();
+  const P = $('#lpanel'), les = LS.les;
+  V.cap('');
+  $('#v-licao .panel').scrollTop = 0;
+  if (LS.step === 0) {
+    const d = demoSpec(les);
+    V.set(CM.apply(CM.solved(), d ? d.setup : ''));
+    P.innerHTML = `<h2>${esc(les.title)}</h2>${les.body}${d ? '<div class="row"><button class="btn" id="dplay">▶ Ver no cubo</button></div><div id="dcap"></div>' : ''}<div class="row"><button class="btn${d ? ' sec' : ''}" id="lgo">Começar exercícios</button></div>`;
+    if (d) $('#dplay').onclick = () => runDemo(d);
+    $('#lgo').onclick = () => { LS.step = 1; renderStep(); };
+    return;
+  }
+  const k = LS.step - 1;
+  P.onclick = null; delete P.dataset.done;
+  if (k >= les.ex.length) return finishLesson();
+  const e = les.ex[k];
+  const head = `<p class="small">Exercício ${k + 1} de ${les.ex.length}</p>`;
+  if (e.t === 'quiz') return quiz(P, e, head);
+  if (e.t === 'alg') return algEx(P, e, head);
+  if (e.t === 'goal') return goalEx(P, e, head);
+  if (e.t === 'real') {
+    V.set(CM.solved());
+    P.innerHTML = `${head}<p class="lead">${esc(e.q)}</p><div class="row"><button class="btn" id="rdone">Feito</button>${e.q.includes('Resolvedor') ? '<button class="btn sec" data-go="resolver">Abrir o Resolvedor</button>' : ''}${e.q.includes('Praticar') ? '<button class="btn sec" data-go="praticar">Abrir o Praticar</button>' : ''}</div>`;
+    $('#rdone').onclick = nextStep;
+  }
+}
+const nextStep = () => { LS.step++; renderStep(); };
+const okBox = (txt) => `<div class="fb ok">${txt}</div><div class="row"><button class="btn" id="nx">Continuar</button></div>`;
+async function runDemo(d) {
+  const btn = $('#dplay'); if (!btn) return;
+  btn.disabled = true; btn.textContent = 'Mostrando…';
+  const my = LS;
+  V.set(CM.apply(CM.solved(), d.setup || ''));
+  await new Promise((r) => setTimeout(r, 450));
+  for (const st of d.steps) {
+    if (LS !== my || LS.step !== 0) return;
+    V.cap(st.c); $('#dcap').innerHTML = st.c ? `<div class="fb tip">${esc(st.c)}</div>` : '';
+    if (st.m) await V.play(st.m, { dur: 420 }); else await new Promise((r) => setTimeout(r, 1600));
+    await new Promise((r) => setTimeout(r, 900));
+  }
+  if (LS !== my || !$('#dplay')) return;
+  $('#dplay').disabled = false; $('#dplay').textContent = '↺ Ver de novo';
+}
+function quiz(P, e, head) {
+  V.set(CM.solved());
+  P.innerHTML = `${head}<p class="lead">${esc(e.q)}</p>${e.o.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}<div id="qfb"></div>`;
+  P.onclick = (ev) => {
+    const b = ev.target.closest('.opt'); if (!b || P.dataset.done) return;
+    const i = +b.dataset.i;
+    if (i === e.a) {
+      b.classList.add('right'); P.dataset.done = 1;
+      $('#qfb').innerHTML = okBox('Isso! ' + esc(e.why)); $('#nx').onclick = () => { delete P.dataset.done; P.onclick = null; nextStep(); };
+    } else { b.classList.add('wrong'); $('#qfb').innerHTML = `<div class="fb no">Não é essa. Tente outra.</div>`; }
+  };
+}
+function algEx(P, e, head) {
+  V.set(CM.solved());
+  const want = CM.parse(e.alg);
+  let pos = 0, half = false;
+  const extra = want.filter((m) => !BASEPAD.includes(m) && !BASEPAD.includes(m[0]));
+  P.onclick = null;
+  P.innerHTML = `${head}<p class="lead">${esc(e.q)}</p><div class="chips" id="ach"></div><div class="pad" id="apad"></div><div id="afb" class="small">Toque nos botões na ordem. O destacado é o próximo.</div><div class="row"><button class="btn sec" id="ashow">Mostrar no cubo</button><button class="btn sec" id="arst">Recomeçar</button></div>`;
+  const draw = () => {
+    $('#ach').innerHTML = chips(want, pos);
+    $$('#apad button').forEach((b) => b.classList.toggle('hl', pos < want.length && (b.dataset.m === want[pos] || (want[pos].endsWith('2') && b.dataset.m === want[pos][0] && !extra.includes(want[pos])))));
+  };
+  makePad($('#apad'), (m, b) => {
+    if (pos >= want.length) return;
+    const w = want[pos];
+    const isHalf = w.endsWith('2') && !extra.includes(w) && (m === w[0] || m === w[0] + "'");
+    if (m === w || (isHalf && (!half || m === half))) {
+      V.play([m]);
+      if (isHalf && !half) { half = m; $('#afb').textContent = 'Mais uma vez no mesmo sentido.'; return; }
+      half = false; pos++; draw();
+      $('#afb').textContent = pos < want.length ? 'Isso.' : '';
+      if (pos >= want.length) { $('#afb').innerHTML = okBox('Certinho! Agora faça o mesmo no seu cubo, de olho no 3D.'); $('#nx').onclick = nextStep; }
+    } else { shake(b); $('#afb').innerHTML = `<span style="color:var(--bad)">Esse não.</span> O próximo é <b>${esc(w)}</b>: ${esc(say(w))}.`; }
+  }, extra);
+  draw();
+  $('#ashow').onclick = async () => { V.set(CM.solved()); await V.play(want, { dur: 380 }); V.set(CM.apply(CM.solved(), want.slice(0, pos))); };
+  $('#arst').onclick = () => { pos = 0; half = false; V.set(CM.solved()); draw(); $('#afb').textContent = ''; };
+}
+function goalEx(P, e, head) {
+  const setup = e.setup === 'random' ? scramble(20) : CM.parse(e.setup);
+  const start = CM.apply(CM.solved(), setup);
+  const G = { moves: [], maxStage: 0, done: false };
+  V.set(start);
+  P.onclick = null;
+  P.innerHTML = `${head}<p class="lead">${esc(e.q)}</p><div class="pad" id="gpad"></div><p class="hist" id="ghist"></p><div class="row"><button class="btn sec" id="gundo">Desfazer</button><button class="btn sec" id="grst">Recomeçar</button><button class="btn sec" id="ghint">Dica</button></div><div id="gfb"></div>`;
+  const hist = () => { $('#ghist').textContent = G.moves.length ? 'Seus movimentos: ' + simplify(G.moves).join(' ') : 'Use os botões. Arraste o cubo para olhar os lados.'; };
+  const check = () => {
+    if (G.done) return;
+    const s = V.state;
+    G.maxStage = Math.max(G.maxStage, CM.stage(s));
+    if (CM.C[e.goal](s)) {
+      G.done = true;
+      $('#gfb').innerHTML = okBox('Resolvido! ' + (e.sol && G.moves.length > CM.parse(e.sol).length + 2 ? `Dava para fazer com <b>${esc(e.sol)}</b>.` : ''));
+      $('#nx').onclick = nextStep; $('#gpad').style.opacity = 0.5;
+    }
+  };
+  makePad($('#gpad'), (m) => { if (G.done) return; G.moves.push(m); hist(); $('#gfb').innerHTML = ''; V.play([m]).then(check); });
+  hist();
+  $('#gundo').onclick = () => { if (!G.moves.length || G.done) return; const m = G.moves.pop(); hist(); V.play([CM.invMove(m)]); };
+  $('#grst').onclick = () => { G.moves = []; G.maxStage = 0; G.done = false; $('#gpad').style.opacity = 1; V.set(start); hist(); $('#gfb').innerHTML = ''; };
+  $('#ghint').onclick = () => {
+    if (G.done || V.busy) return;
+    let path, label = '';
+    if (!G.moves.length && e.sol) path = [e.sol];
+    else if (e.spec === 'undo') path = [simplify(CM.invert(setup.concat(G.moves))).join(' ')];
+    else {
+      const h = CM.hintSpec(V.state, e.spec, 60000, G.maxStage);
+      path = h.path;
+      if (h.stage != null) label = `Etapa atual: <b>${esc(CM.STAGES[h.stage][1])}</b>${h.key === 'daisy' ? ' (montando a margarida)' : ''}. `;
+    }
+    if (!path) { $('#gfb').innerHTML = `<div class="fb tip">Não achei um caminho curto daqui. Toque em Recomeçar e tente de novo.</div>`; return; }
+    const flat = path.join(' ').trim();
+    $('#gfb').innerHTML = `<div class="fb tip">${label}Próximo passo: <span class="alg">${path.map(esc).join(' → ')}</span></div><div class="row"><button class="btn sec" id="gdo">Fazer por mim</button></div>`;
+    $('#gdo').onclick = async () => { $('#gdo').disabled = true; const mv = CM.parse(flat); G.moves.push(...mv); hist(); await V.play(mv, { dur: 330 }); $('#gfb').innerHTML = ''; check(); };
+  };
+}
+function finishLesson() {
+  const les = LS.les;
+  if (!les.review) { prog.done[les.id] = true; store.set('prog', prog); }
+  $('#ldots').innerHTML = '';
+  V.set(CM.solved()); V.cap('');
+  const nx = nextLesson();
+  $('#lpanel').innerHTML = `<h2>${les.review ? 'Revisão feita' : 'Lição concluída'}</h2><p class="lead">${les.review ? 'Volte amanhã para outra.' : 'Pratique no seu cubo de verdade antes de seguir: repetir com as mãos é o que fixa.'}</p><div class="row">${nx && !les.review ? `<button class="btn" data-open="${nx.id}">Próxima: ${esc(nx.title)}</button>` : ''}<button class="btn sec" data-go="trilha">Voltar à trilha</button></div>`;
+  V.play('y y y y', { dur: 300 });
+}
+
+// ---------------- praticar ----------------
+const PR = { moves: [], maxStage: 0, scr: '' };
+makePad($('#p-pad'), (m) => { PR.moves.push(m); V.play([m]).then(prInfo); $('#p-hout').innerHTML = ''; });
+function prInfo() {
+  const s = V.state;
+  if (CM.C.solved(s)) { $('#p-info').textContent = PR.scr ? 'Resolvido!' : 'Cubo resolvido. Toque em Embaralhar.'; PR.maxStage = 0; return; }
+  const k = CM.stage(s); PR.maxStage = Math.max(PR.maxStage, k);
+  $('#p-info').textContent = (PR.scr ? 'Embaralhamento: ' + PR.scr + ' · ' : '') + 'Etapa atual: ' + CM.STAGES[Math.max(k, PR.maxStage >= 6 ? 6 : k)][1];
+}
+$('#p-scr').onclick = () => { const s = scramble(); PR.scr = s.join(' '); PR.moves = []; PR.maxStage = 0; V.set(CM.apply(CM.solved(), s)); prInfo(); $('#p-hout').innerHTML = ''; };
+$('#p-undo').onclick = () => { if (!PR.moves.length || V.busy) return; V.play([CM.invMove(PR.moves.pop())]).then(prInfo); };
+$('#p-reset').onclick = () => { PR.moves = []; PR.scr = ''; PR.maxStage = 0; V.set(CM.solved()); prInfo(); $('#p-hout').innerHTML = ''; };
+$('#p-hint').onclick = () => {
+  if (V.busy) return;
+  const h = CM.hintSpec(V.state, 'full', 60000, PR.maxStage);
+  if (!h.path) { $('#p-hout').innerHTML = '<div class="fb tip">Não achei um passo curto daqui. Use Resolver tudo.</div>'; return; }
+  if (!h.path.length) { $('#p-hout').innerHTML = '<div class="fb ok">Já está resolvido.</div>'; return; }
+  const flat = h.path.join(' ');
+  $('#p-hout').innerHTML = `<div class="fb tip">Etapa: <b>${esc(CM.STAGES[h.stage][1])}</b>. Próximo passo: <span class="alg">${h.path.map(esc).join(' → ')}</span></div><div class="row"><button class="btn sec" id="p-do">Fazer por mim</button></div>`;
+  $('#p-do').onclick = async () => { $('#p-do').disabled = true; const mv = CM.parse(flat); PR.moves.push(...mv); await V.play(mv, { dur: 300 }); $('#p-hout').innerHTML = ''; prInfo(); };
+};
+$('#p-solve').onclick = async () => {
+  if (V.busy) return;
+  if (CM.C.solved(V.state)) { $('#p-hout').innerHTML = '<div class="fb ok">Já está resolvido.</div>'; return; }
+  $('#p-hout').innerHTML = '<div class="fb tip">Calculando a solução…</div>';
+  const r = await Solver.solve(V.state);
+  if (r.error) { $('#p-hout').innerHTML = '<div class="fb no">Não consegui resolver este cubo.</div>'; return; }
+  const mv = CM.parse(r.sol);
+  $('#p-hout').innerHTML = `<div class="fb tip">Solução em ${mv.length} movimentos: <span class="alg">${esc(r.sol)}</span></div>`;
+  PR.moves.push(...mv); await V.play(mv, { dur: 300 }); prInfo();
+};
+// cronômetro
+const T = { st: 'idle', t0: 0, raf: 0, list: store.get('times', []) };
+const fmt = (ms) => { const s = ms / 1000; return s >= 60 ? Math.floor(s / 60) + ':' + (s % 60).toFixed(2).padStart(5, '0').replace('.', ',') : s.toFixed(2).replace('.', ','); };
+function ao5() { if (T.list.length < 5) return null; const l = T.list.slice(-5).sort((a, b) => a - b).slice(1, 4); return l.reduce((a, b) => a + b, 0) / 3; }
+function tDraw() {
+  $('#t-list').innerHTML = T.list.slice(-12).reverse().map((t) => `<span>${fmt(t)}</span>`).join('');
+  const a = ao5(); $('#t-ao5').textContent = a ? 'Média de 5 (sem o melhor e o pior): ' + fmt(a) : T.list.length ? `Faça ${5 - T.list.length} tempo(s) a mais para ver a média de 5.` : 'Toque em Iniciar, resolva seu cubo e toque em Parar.';
+}
+function tTick() {
+  const now = performance.now();
+  if (T.st === 'insp') { const left = 15 - (now - T.t0) / 1000; $('#t-disp').textContent = left > 0 ? Math.ceil(left) : 'Vai!'; }
+  else if (T.st === 'run') $('#t-disp').textContent = fmt(now - T.t0);
+  if (T.st === 'insp' || T.st === 'run') T.raf = requestAnimationFrame(tTick);
+}
+$('#t-go').onclick = () => {
+  const b = $('#t-go');
+  if (T.st === 'idle') {
+    if ($('#t-insp').checked) { T.st = 'insp'; T.t0 = performance.now(); b.textContent = 'Começar a resolver'; }
+    else { T.st = 'run'; T.t0 = performance.now(); b.textContent = 'Parar'; }
+    tTick();
+  } else if (T.st === 'insp') { T.st = 'run'; T.t0 = performance.now(); b.textContent = 'Parar'; }
+  else { const t = performance.now() - T.t0; T.st = 'idle'; cancelAnimationFrame(T.raf); $('#t-disp').textContent = fmt(t); T.list.push(Math.round(t)); store.set('times', T.list.slice(-100)); b.textContent = 'Iniciar'; tDraw(); }
+};
+$('#t-clear').onclick = () => { T.list = []; store.set('times', []); tDraw(); };
+tDraw();
+
+// ---------------- resolvedor ----------------
+const RS = { cur: 'D', s: CM.solved().map((c, i) => (i % 9 === 4 ? c : 'X')), sol: [], pos: 0, auto: false };
+$('#r-pal').innerHTML = 'URFDLB'.split('').map((c) => `<button data-c="${c}" style="background:${COL[c]}" aria-label="${CNAME[c]}"><small id="cnt-${c}"></small></button>`).join('');
+$('#r-pal').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; RS.cur = b.dataset.c; rPal(); };
+const NET = [['', 'U', '', ''], ['L', 'F', 'R', 'B'], ['', 'D', '', '']];
+function rNet() {
+  $('#r-net').innerHTML = NET.flat().map((f) => f ? `<div class="face" aria-label="Face ${CNAME[f]}">${Array.from({ length: 9 }, (_, k) => { const i = 'URFDLB'.indexOf(f) * 9 + k; return `<button data-i="${i}" class="${k === 4 ? 'c' : ''}" style="background:${COL[RS.s[i]]}" aria-label="${k === 4 ? 'centro ' + CNAME[f] : 'adesivo'}"></button>`; }).join('')}</div>` : '<div></div>').join('');
+}
+function rPal() {
+  $$('#r-pal button').forEach((b) => { b.classList.toggle('sel', b.dataset.c === RS.cur); const n = RS.s.filter((c) => c === b.dataset.c).length; $('#cnt-' + b.dataset.c).textContent = n + '/9'; });
+}
+$('#r-net').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.classList.contains('c')) return; RS.s[+b.dataset.i] = RS.cur; b.style.background = COL[RS.cur]; rPal(); V.set(RS.s); $('#r-msg').innerHTML = ''; };
+const rLoad = (s) => { RS.s = s.slice(); rNet(); rPal(); V.set(RS.s); $('#r-msg').innerHTML = ''; };
+$('#r-clear').onclick = () => rLoad(CM.solved().map((c, i) => (i % 9 === 4 ? c : 'X')));
+$('#r-fill').onclick = () => rLoad(CM.solved());
+$$('.seg button').forEach((b) => (b.onclick = () => {
+  $$('.seg button').forEach((x) => x.classList.toggle('on', x === b));
+  const m = b.dataset.m;
+  $('#r-pint').hidden = m === 'emb'; $('#r-emb').hidden = m !== 'emb';
+  if (m === 'prat') {
+    const ps = PRstate;
+    const std = ['U', 'R', 'F', 'D', 'L', 'B'].every((f, k) => ps[k * 9 + 4] === f);
+    if (!std) { $('#r-msg').innerHTML = '<div class="fb no">O cubo do Praticar está girado (você usou y). Use Resetar lá ou pinte aqui.</div>'; }
+    else rLoad(ps);
+    $$('.seg button').forEach((x) => x.classList.toggle('on', x.dataset.m === 'pint')); $('#r-pint').hidden = false;
+  }
+}));
+let PRstate = CM.solved();
+$('#r-apply').onclick = () => {
+  const mv = CM.parse($('#r-seq').value);
+  if (!mv.length) { $('#r-msg').innerHTML = '<div class="fb no">Não reconheci nenhum movimento. Use letras como R U F\' L2.</div>'; return; }
+  rLoad(CM.apply(CM.solved(), mv));
+  $('#r-msg').innerHTML = `<div class="fb ok">Apliquei ${mv.length} movimentos.</div>`;
+};
+$('#r-go').onclick = async () => {
+  const s = RS.s;
+  const miss = s.filter((c) => c === 'X').length;
+  if (miss) { $('#r-msg').innerHTML = `<div class="fb no">Faltam ${miss} quadradinhos para pintar.</div>`; return; }
+  const bad = 'URFDLB'.split('').filter((c) => s.filter((x) => x === c).length !== 9);
+  if (bad.length) { $('#r-msg').innerHTML = `<div class="fb no">Cada cor aparece 9 vezes. Confira: ${bad.map((c) => CNAME[c]).join(', ')}.</div>`; return; }
+  if (CM.C.solved(s)) { $('#r-msg').innerHTML = '<div class="fb ok">Esse cubo já está resolvido.</div>'; return; }
+  $('#r-go').disabled = true;
+  $('#r-msg').innerHTML = '<div class="fb tip">Calculando… (a primeira vez demora alguns segundos)</div>';
+  const r = await Solver.solve(s);
+  $('#r-go').disabled = false;
+  if (r.error) { $('#r-msg').innerHTML = '<div class="fb no">Esse cubo não existe do jeito que está pintado. Algum adesivo deve ter ficado com a cor errada, ou o cubo foi montado errado. Confira face por face.</div>'; return; }
+  RS.sol = CM.parse(r.sol); RS.pos = 0; RS.start = s.slice();
+  $('#r-msg').innerHTML = ''; $('#r-edit').hidden = true; $('#r-play').hidden = false;
+  V.set(s); rStep();
+};
+function rStep() {
+  const n = RS.sol.length;
+  $('#r-count').textContent = RS.pos >= n ? 'Resolvido!' : `Movimento ${RS.pos + 1} de ${n}`;
+  $('#r-chips').innerHTML = chips(RS.sol, RS.pos);
+  $('#r-now').innerHTML = RS.pos >= n ? 'Pronto. Seu cubo deve estar resolvido também.' : `Faça <b>${esc(RS.sol[RS.pos])}</b>: ${esc(say(RS.sol[RS.pos]))}.`;
+  $('#r-prev').disabled = RS.pos === 0; $('#r-next').disabled = RS.pos >= n;
+}
+$('#r-next').onclick = () => { if (V.busy || RS.pos >= RS.sol.length) return; V.play([RS.sol[RS.pos]], { dur: 420 }); RS.pos++; rStep(); };
+$('#r-prev').onclick = () => { if (V.busy || !RS.pos) return; RS.pos--; V.play([CM.invMove(RS.sol[RS.pos])], { dur: 420 }); rStep(); };
+$('#r-auto').onclick = async () => { if (V.busy) return; const rest = RS.sol.slice(RS.pos); await V.play(rest, { dur: 360, each: () => { RS.pos++; rStep(); } }); };
+$('#r-back').onclick = () => { $('#r-play').hidden = true; $('#r-edit').hidden = false; V.set(RS.s); };
+rNet(); rPal();
+
+// ---------------- navegação ----------------
+const slots = { trilha: '#slot-trilha', praticar: '#slot-praticar', resolver: '#slot-resolver' };
+const saved = { praticar: CM.solved() };
+let cur = null;
+function route() {
+  const h = location.hash.slice(1) || 'trilha';
+  if (cur === 'praticar') { saved.praticar = V.state; PRstate = V.state; }
+  if (cur === 'resolver' && !$('#r-play').hidden) saved.resolver = V.state;
+  if (h.startsWith('licao-')) { if (!LS || LS.les.id !== h.slice(6)) openLesson(h.slice(6)); return; }
+  if (LS) closeLesson();
+  const v = slots[h] ? h : 'trilha';
+  cur = v;
+  $$('.view').forEach((x) => (x.hidden = x.id !== 'v-' + v));
+  $$('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+  V.mount($(slots[v]));
+  if (v === 'trilha') { renderTrilha(); V.set(CM.solved()); V.view(); V.spin(true); }
+  else V.spin(false);
+  if (v === 'praticar') { V.set(saved.praticar); prInfo(); }
+  if (v === 'resolver') { V.set(!$('#r-play').hidden && saved.resolver ? saved.resolver : RS.s); Solver.init(); }
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

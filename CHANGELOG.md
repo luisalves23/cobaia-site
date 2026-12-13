@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-13
+- App de cubo mágico em `/cubo/` (fora da série 30 dias, sem card em `/30-dias/`), a pedido do Luis: trilha de 18 lições do zero ao CFOP (notação, método de camadas completo, F2L, OLL e PLL em 2 olhares), cubo 3D (three.js r128 pelo cdnjs) que demonstra cada passo, exercícios com conferência e dica por etapa, revisão diária, cubo livre com cronômetro (inspeção e média de 5) e resolvedor onde se pintam as cores do cubo físico (Kociemba via cubejs, MIT, rodando num Web Worker: `cubo/solver-worker.js`, `cubo/cube.js`, `cubo/solve.js`). Página estática, sem Worker nem dependência; progresso salvo no navegador (chaves `cubo-*`).
+
 ## 2026-12-10
 - Dia 20 (TV): página `/tv/` com o guia do vídeo da TV travada. Mega prompt único que funciona em qualquer Claude (no Claude Code ele roda os comandos; no app ou site guia comando por comando) e se divide em Parte A (Android TV e Google TV pelo adb via Wi-Fi: backup e script de volta, desativar apps de fábrica com pm disable-user, pm trim-caches, animações 0.5x, Modo somente apps, medir antes e depois, desligar a depuração) e Parte B (Samsung e LG pelo menu, sem adb). Mesmos 8 passos do prompt mostrado no vídeo, com as travas de segurança do projeto original CleanYourTV (Gathin23/cleanyourtv), creditado na página. Capa provisória tirada do primeiro quadro do vídeo.
 
