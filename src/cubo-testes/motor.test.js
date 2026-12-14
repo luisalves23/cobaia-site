@@ -170,6 +170,25 @@ let giros = 0, passos = 0, maxGiros = 0;
   ok(P.pecaDoAdesivo(M.solved(), 4) === null, 'centro não é peça escolhível');
 })();
 
+// ---------------- 6. no cubo de verdade, o passo a passo termina com o verde de frente ----------------
+(function verdeDeFrente() {
+  for (let i = 0; i < Math.min(N, 1000); i++) {
+    const s0 = embaralhar();
+    const ate = ['camada1', 'camada2', 'tudo', 'cruz'][i % 4];
+    const r = P.voltarFrente(P.planejar(s0, ate));
+    const fim = coerente(s0, r.passos, 'verde ' + ate + ' #' + i);
+    ok(fim.join('') === r.s.join(''), 'estado final bate com os giros', i);
+    ok(M.isSolved(fim) || M.center(fim, 'F') === 'F', 'termina com o verde de frente ' + ate, i);
+    const alvo = { camada1: P.camada1Ok, camada2: P.camada2Ok, tudo: M.isSolved, cruz: P.cruzOk }[ate];
+    ok(alvo(fim), 'continua pronto depois de voltar o verde ' + ate, i);
+    if (i < 200) textosOk(r.passos, 'verde #' + i);
+    const k = [P.BRANCAS_A, P.BRANCOS_C, P.MEIO][i % 3][i % 4];
+    const rp = P.voltarFrente(P.planejarPeca(s0, k));
+    const fp = coerente(s0, rp.passos, 'verde peça #' + i);
+    ok(M.pieceSolved(fp, k) && M.center(fp, 'F') === 'F', 'peça no lugar e verde de frente', { i, k });
+  }
+})();
+
 tempos.sort((a, b) => a - b);
 const media = tempos.reduce((a, b) => a + b, 0) / tempos.length;
 console.log(`cubos resolvidos: ${N}; média ${(giros / N).toFixed(1)} giros e ${(passos / N).toFixed(1)} passos por cubo; máximo ${maxGiros} giros`);

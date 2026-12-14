@@ -1,6 +1,6 @@
 // Service worker do app do cubo: funciona offline depois da primeira visita.
 // Ao mudar qualquer arquivo do app, suba a versão abaixo.
-const V = 'cubo-v2';
+const V = 'cubo-v3';
 const CORE = [
   './', 'css/app.css',
   'vendor/three.min.js', 'js/modelo.js', 'js/professor.js', 'js/cubo3d.js', 'js/camera.js', 'js/licoes.js', 'js/app.js',

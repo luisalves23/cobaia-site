@@ -186,6 +186,7 @@ a{color:inherit}
 .rep i.f{background:var(--ink)}.rep i.a{background:var(--red)}
 .acoes-guia{position:sticky;bottom:calc(10px + var(--seguro-b));z-index:25;margin-top:14px}
 .ctrl{display:flex;gap:10px;align-items:center;padding:8px;border-radius:24px}
+.ctrl.glass{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
 .ctrl .btn.lg{flex:1;min-height:54px}
 .ctrl .ico{width:54px;height:54px;border-radius:17px;flex:none}
 .ctrl .ico[disabled]{opacity:.35}

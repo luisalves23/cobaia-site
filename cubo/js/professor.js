@@ -397,36 +397,68 @@
 
   // ================= CAMADA 2: ARESTAS DO MEIO =================
   // "para a direita": U R U' R' U' F' U F (tira o canto branco, junta com a aresta e devolve os dois juntos)
+  // a aresta de baixo, na frente, sai e volta nas manobras do meio
+  function arestaDeBaixo(s) {
+    const ab = M.keyAt(s, 'DF');
+    const branca = BRANCAS_A.includes(ab) && M.pieceSolved(s, ab);
+    return { sai: branca ? 'A aresta branca de baixo' : `${Nome(ab)}, que está embaixo,`, volta: branca ? 'a aresta branca' : nome(ab), desce: camada1Ok(s) ? ', para não deixar o branco bagunçado' : ' para baixo' };
+  }
   function manobraDireita(P, k, modo) {
     const canto = M.keyAt(P.s, 'DFR');
     const nk = nome(k), nc = nome(canto);
     const ins = modo !== 'tirar';
+    const B = arestaDeBaixo(P.s);
     const R = (t) => junta(t, (a, d) => (t.includes(nk) ? '' : rastro(k)(a, d)));
     P.g('U', R(ins ? `Topo para a esquerda: ${nk} sai da frente, para não descer junto com a direita.` : 'Topo para a esquerda: começa a manobra "para a direita".'), { parte: 1 });
     P.g('R', R(`Direita sobe: ${nc} sai de baixo e sobe para o topo.`), { parte: 1 });
     P.g("U'", R(ins ? `Topo para a direita: ${nk} volta para a frente.` : 'Topo para a direita.'), { parte: 1 });
-    P.g("R'", R(`Direita desce: a coluna volta, para não deixar o branco bagunçado. ${cap(nc)} fica no topo${ins ? `, colado ${na(k)}` : ''}.`), { parte: 1 });
+    P.g("R'", R(`Direita desce: a coluna volta${B.desce}. ${cap(nc)} fica no topo${ins ? `, colado ${na(k)}` : ''}.`), { parte: 1 });
     P.g("U'", R(ins ? 'Topo para a direita: leva o canto e a aresta juntos para a direita, longe da frente.' : 'Topo para a direita: leva o canto para longe da frente.'), { parte: 2 });
-    P.g("F'", R('Frente para a esquerda: abre a frente. A aresta branca de baixo sai do lugar por um instante; ela volta no último giro.'), { parte: 2 });
+    P.g("F'", R(`Frente para a esquerda: abre a frente. ${B.sai} sai do lugar por um instante; ela volta no último giro.`), { parte: 2 });
     P.g('U', R(ins ? 'Topo para a esquerda: traz o par (canto e aresta) de volta, bem em cima do lugar.' : 'Topo para a esquerda: traz o canto de volta para cima do lugar dele.'), { parte: 2 });
-    P.g('F', R(ins ? 'Frente para a direita: fecha a frente. O par desce junto e encaixa, e a aresta branca volta para baixo.' : 'Frente para a direita: fecha a frente. O canto volta para baixo e a aresta branca também.'), { parte: 2 });
+    P.g('F', R(ins ? `Frente para a direita: fecha a frente. O par desce junto e encaixa, e ${B.volta} volta para baixo.` : `Frente para a direita: fecha a frente. O canto volta para baixo e ${B.volta} também.`), { parte: 2 });
   }
   // "para a esquerda": U' L' U L U F U' F' (o espelho)
   function manobraEsquerda(P, k) {
     const canto = M.keyAt(P.s, 'DFL');
     const nk = nome(k), nc = nome(canto);
+    const B = arestaDeBaixo(P.s);
     const R = (t) => junta(t, (a, d) => (t.includes(nk) ? '' : rastro(k)(a, d)));
     P.g("U'", R(`Topo para a direita: ${nk} sai da frente, para não descer junto com a esquerda.`), { parte: 1 });
     P.g("L'", R(`Esquerda sobe: ${nc} sai de baixo e sobe para o topo.`), { parte: 1 });
     P.g('U', R(`Topo para a esquerda: ${nk} volta para a frente.`), { parte: 1 });
-    P.g('L', R(`Esquerda desce: a coluna volta, para não deixar o branco bagunçado. ${cap(nc)} fica no topo, colado ${na(k)}.`), { parte: 1 });
+    P.g('L', R(`Esquerda desce: a coluna volta${B.desce}. ${cap(nc)} fica no topo, colado ${na(k)}.`), { parte: 1 });
     P.g('U', R('Topo para a esquerda: leva o canto e a aresta juntos para a esquerda, longe da frente.'), { parte: 2 });
-    P.g('F', R('Frente para a direita: abre a frente. A aresta branca de baixo sai do lugar por um instante; ela volta no último giro.'), { parte: 2 });
+    P.g('F', R(`Frente para a direita: abre a frente. ${B.sai} sai do lugar por um instante; ela volta no último giro.`), { parte: 2 });
     P.g("U'", R('Topo para a direita: traz o par (canto e aresta) de volta, bem em cima do lugar.'), { parte: 2 });
-    P.g("F'", R('Frente para a esquerda: fecha a frente. O par desce junto e encaixa, e a aresta branca volta para baixo.'), { parte: 2 });
+    P.g("F'", R(`Frente para a esquerda: fecha a frente. O par desce junto e encaixa, e ${B.volta} volta para baixo.`), { parte: 2 });
+  }
+  // aresta do meio presa embaixo (só acontece antes da camada 1 ficar pronta): sobe para o topo com meia volta
+  function tirarDeBaixo(P, k) {
+    const pos = M.locate(P.s, k);
+    const lado = POS[pos].idx.find((i) => G[i].f !== 'D');
+    const corLado = M.center(P.s, G[lado].f);
+    const r = rotFrente(P.s, corLado);
+    const C = BRANCAS_A.concat(BRANCOS_C, MEIO).filter((x) => x !== k);
+    const prontas = (t) => C.filter((x) => M.pieceSolved(t, x));
+    P.passo('meio', `Tire ${nome(k)} de baixo`, `${Nome(k)} está ${LUGAR[pos]}, na fileira de baixo. As peças do meio só entram no lugar vindo do topo, então primeiro ${ela(k)} sobe: meia volta na frente leva ${ela(k)} para cima.`, { foco: [k] });
+    P.g(r, porqueRot(`${cap(ela(k))} fica embaixo, na frente.`));
+    P.g('F2', (a, d) => {
+      const sai = prontas(a).filter((x) => !M.pieceSolved(d, x)).length;
+      return `Meia volta na frente: ${nome(k)} sai de baixo e vai para o topo.${sai ? ` ${sai === 1 ? 'Uma peça pronta sai' : `${sai} peças prontas saem`} junto e ${sai === 1 ? 'volta' : 'voltam'} logo depois.` : ''}`;
+    });
+    P.fim(`${Nome(k)} agora está ${lugar(P.s, k)}. Agora dá para encaixar no meio.`);
+    // canto branco que estava pronto e saiu volta agora (antes de encaixar a peça, porque a manobra do canto mexe no meio)
+    const ini = P.passos.length;
+    const cs = BRANCOS_C.filter((x) => M.pieceSolved(P.passos[ini - 1].inicio, x) && !M.pieceSolved(P.s, x));
+    if (cs.length) {
+      etapaCantos(P, 400, cs);
+      P.passos.slice(ini).forEach((p) => { p.etapa = 'devolver'; p.explica = 'Na meia volta, um canto branco pronto saiu do lugar. Ele volta agora, antes de encaixar a peça. ' + p.explica; });
+    }
   }
   function planoMeio(P, k) {
     let pos = M.locate(P.s, k);
+    if (pos[0] === 'D') { tirarDeBaixo(P, k); pos = M.locate(P.s, k); }
     if (pos[0] !== 'U') {
       const certo = pos === M.home(P.s, k);
       P.passo('meio', `Tire ${nome(k)} do meio`, certo ? `${Nome(k)} está no lugar dela, mas de cabeça para baixo: as cores não batem com os centros. A manobra "para a direita" troca ela por uma peça de cima; ela sobe e depois volta virada do jeito certo.` : `${Nome(k)} está no meio, mas no lugar de outra peça. A manobra "para a direita" troca ela por uma peça de cima; ela sobe e depois você coloca no lugar certo.`, { foco: [k], manobra: { nome: 'Para a direita', vezes: 1 } });
@@ -622,6 +654,20 @@
     return { passos: P.passos, s: P.s, ok: P.passos.length >= max || ETAPAS[fim].ok(P.s) };
   }
 
+  // no cubo de verdade: se os passos deixaram o cubo virado, o último passo volta o verde para a frente.
+  // Assim o cubo guardado e o cubo na mão ficam iguais ao jeito de sempre (amarelo em cima, verde de frente).
+  function voltarFrente(r) {
+    if (!r || !r.passos || !r.passos.length || M.isSolved(r.s)) return r;
+    const rot = rotFrente(r.s, 'F');
+    if (!rot) return r;
+    const P = new Plano(r.s);
+    const ult = r.passos[r.passos.length - 1];
+    P.passo(ult.etapa, 'Volte o verde para a frente', 'Durante os passos o cubo foi girado inteiro na mão. Agora gire de volta para segurar do jeito de sempre: amarelo em cima, verde de frente. Nenhuma peça sai do lugar.', { foco: ult.foco && ult.foco.length <= 2 ? ult.foco.slice() : [] });
+    P.g(rot, 'Gire o cubo inteiro na mão (o amarelo continua em cima). O verde volta para a frente, que é o jeito que o app espera o cubo da próxima vez.');
+    P.fim('O cubo está de novo com o amarelo em cima e o verde de frente.');
+    return Object.assign({}, r, { passos: r.passos.concat(P.passos), s: P.s });
+  }
+
   // ================= uma peça escolhida =================
   // resolve só a peça k, sem desmontar o que já estava pronto (o que sair no caminho volta)
   function planejarPeca(s0, k) {
@@ -766,7 +812,7 @@
       }
       const sol = metaPlano(s, meta);
       if (!sol || !sol.ok || !sol.passos.length) continue;
-      return { id, estado: s, meta, texto, alvo, plano: sol, minimo: sol.passos.reduce((n, p) => n + p.giros.length, 0) };
+      return { id, estado: s, meta, texto, alvo, plano: sol, minimo: sol.passos.reduce((n, p) => n + p.giros.reduce((a, g) => a + (/2$/.test(g.m) ? 2 : 1), 0), 0) };
     }
     return null;
   }
@@ -845,7 +891,7 @@
 
   const api = {
     BRANCAS_A, BRANCOS_C, MEIO, AMARELAS_A, AMARELOS_C, ETAPAS, NOME_ETAPA, DESAFIOS,
-    grupo, isPetala, margaridaOk, cruzOk, camada1Ok, camada2Ok, cruzAmOk, arestasAmOk, cantosLugarOk, orientadoOk, normalizar,
+    voltarFrente, grupo, isPetala, margaridaOk, cruzOk, camada1Ok, camada2Ok, cruzAmOk, arestasAmOk, cantosLugarOk, orientadoOk, normalizar,
     etapaAtual, planejar, planejarPeca, dica, montarDesafio, desafioOk, metaPlano, pecaDoAdesivo, descreverPeca, buscar, sorteio, aplicarPlano,
     cenario, CENARIOS: Object.keys(CENARIOS),
   };

@@ -257,6 +257,17 @@
   const EC = ['UR', 'UF', 'UL', 'UB', 'DR', 'DF', 'DL', 'DB', 'FR', 'FL', 'BL', 'BR'];
   const parity = (a) => { let p = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i] > a[j]) p ^= 1; return p; };
 
+  const OPOSTA = { U: 'D', D: 'U', R: 'L', L: 'R', F: 'B', B: 'F' };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  // por que um canto pintado não existe (cols: letras relativas aos centros; cores: letras de cor)
+  function porqueNao(cols, cores) {
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      if (cols[i] === cols[j]) return `Um canto nunca tem a mesma cor duas vezes: algum desses quadradinhos está com a cor errada.`;
+      if (OPOSTA[cols[i]] === cols[j]) return `${cap(corNome(cores[i]))} e ${corNome(cores[j])} ficam em lados opostos do cubo e nunca aparecem no mesmo canto: algum desses quadradinhos está com a cor errada.`;
+    }
+    return 'Essas três cores formam um canto, mas não nessa ordem: algum desses quadradinhos está com a cor errada.';
+  }
+
   // devolve [] se o cubo existe; senão, a lista de problemas (com os adesivos suspeitos)
   function validar(s) {
     const erros = [];
@@ -290,7 +301,7 @@
       const tri = o < 0 ? null : [cols[o], cols[(o + 1) % 3], cols[(o + 2) % 3]].join('');
       const k = tri ? CC.indexOf(tri) : -1;
       if (k < 0 || cols.filter((c) => c === 'U' || c === 'D').length !== 1) {
-        erros.push({ tipo: 'peca', msg: `O canto ${LUGAR[posName(G[ids[0]].p)]} tem ${listaE(ids.map((i) => corNome(s[i])))}. Essas três cores não existem juntas num canto: algum desses quadradinhos está com a cor errada.`, adesivos: ids });
+        erros.push({ tipo: 'peca', msg: `O canto ${LUGAR[posName(G[ids[0]].p)]}, tem ${listaE(ids.map((i) => corNome(s[i])))}. ${porqueNao(cols, ids.map((i) => s[i]))}`, adesivos: ids });
         continue;
       }
       cp.push(k); co.push(o);
@@ -300,7 +311,7 @@
       let k = EC.indexOf(a + b), o = 0;
       if (k < 0) { k = EC.indexOf(b + a); o = 1; }
       if (k < 0) {
-        erros.push({ tipo: 'peca', msg: `A aresta ${LUGAR[posName(G[ids[0]].p)]} tem ${corNome(s[ids[0]], true)} e ${corNome(s[ids[1]], true)}, cores que nunca ficam juntas numa aresta. Um desses dois quadradinhos está com a cor errada.`, adesivos: ids });
+        erros.push({ tipo: 'peca', msg: `A aresta ${LUGAR[posName(G[ids[0]].p)]}, tem ${a === b ? `${corNome(s[ids[0]])} dos dois lados. Uma aresta nunca tem a mesma cor duas vezes` : `${corNome(s[ids[0]])} e ${corNome(s[ids[1]])}. ${cap(corNome(s[ids[0]]))} e ${corNome(s[ids[1]])} ficam em lados opostos do cubo e nunca aparecem na mesma aresta`}: um desses dois quadradinhos está com a cor errada.`, adesivos: ids });
         continue;
       }
       ep.push(k); eo.push(o);

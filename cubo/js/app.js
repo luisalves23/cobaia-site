@@ -299,7 +299,7 @@
     if ((meta === 'camada1' && e >= 2) || (meta === 'camada2' && e >= 3)) { toast(`A ${NOME_META[meta].toLowerCase()} já está pronta no seu cubo.`); return; }
     if (meta === 'peca') return telaEscolherPeca(s, { real: true });
     if (meta === 'rapida') return solucaoRapida(s);
-    const r = P.planejar(s, meta === 'camada3' ? 'tudo' : meta);
+    const r = P.voltarFrente(P.planejar(s, meta === 'camada3' ? 'tudo' : meta));
     if (!r.ok) { toast('Não consegui planejar esse cubo. Confira as cores.'); return; }
     if (!r.passos.length) { toast(`${NOME_META[meta] || 'Essa etapa'} já está pronta no seu cubo.`); return; }
     abrirGuia(Object.assign({ titulo: NOME_META[meta], meta, estado: s, passos: r.passos, real: true }, extra));
@@ -346,7 +346,7 @@
       if (b.dataset.peca) return escolher(b.dataset.peca);
       if (b.dataset.acao === 'voltar') return o.voltar ? o.voltar() : ir('#resolver');
       if (b.dataset.acao === 'resolver-peca' && escolhida) {
-        const r = P.planejarPeca(s, escolhida);
+        const r = o.real ? P.voltarFrente(P.planejarPeca(s, escolhida)) : P.planejarPeca(s, escolhida);
         if (!r.ok || !r.passos.length) { toast('Não achei um caminho para essa peça. Confira as cores do cubo.'); return; }
         abrirGuia({ titulo: 'Resolver ' + M.nomePeca(escolhida), meta: 'peca', peca: escolhida, estado: s, passos: r.passos, real: o.real, aoFim: o.aoFim, voltar: o.voltar });
       }
@@ -414,9 +414,9 @@
     const x = store.get('guia', null);
     if (!x || !x.estado0) return false;
     let r;
-    if (x.meta === 'peca') r = P.planejarPeca(x.estado0, x.peca);
+    if (x.meta === 'peca') r = P.voltarFrente(P.planejarPeca(x.estado0, x.peca));
     else if (x.meta === 'rapida') { store.del('guia'); return false; }
-    else r = P.planejar(x.estado0, x.meta === 'camada3' ? 'tudo' : x.meta);
+    else r = P.voltarFrente(P.planejar(x.estado0, x.meta === 'camada3' ? 'tudo' : x.meta));
     if (!r || !r.passos.length) { store.del('guia'); return false; }
     G = { titulo: x.titulo, meta: x.meta, peca: x.peca, estado: x.estado0, estado0: x.estado0, passos: r.passos, real: true, i: Math.min(x.i, r.passos.length - 1), j: 0, voltarPara: '#resolver' };
     G.s = G.passos[G.i].inicio.slice();
@@ -489,14 +489,16 @@
           ${G.j ? `<details class="passo-det"><summary>Passo: ${cores(p.titulo)}</summary><p class="exp">${cores(p.explica)}</p>${p.aviso ? `<div class="aviso">${ICO.alerta}<span>${esc(p.aviso)}</span></div>` : ''}</details>` : ''}
         </div>
         ${G.real ? `<p style="text-align:center;margin-top:14px"><button class="link" data-acao="diferente">Meu cubo ficou diferente da tela</button></p>` : ''}`;
-      acoes.innerHTML = `<div class="ctrl glass lente"><button class="ico" data-acao="desfazer" aria-label="Voltar um giro" ${G.i === 0 && G.j === 0 ? 'disabled' : ''}>${ICO.voltar}</button><button class="btn lg" data-acao="fiz">${ICO.check} ${G.real ? 'Fiz este giro' : 'Fazer este giro'}</button>${G.demo ? `<button class="ico" data-acao="tudo" aria-label="Mostrar o resto do passo" title="Mostrar o resto do passo">${ICO.play}</button>` : ''}</div>`;
+      acoes.innerHTML = `<div class="ctrl glass"><button class="ico" data-acao="desfazer" aria-label="Voltar um giro" ${G.i === 0 && G.j === 0 ? 'disabled' : ''}>${ICO.voltar}</button><button class="btn lg" data-acao="fiz">${ICO.check} ${G.real ? 'Fiz este giro' : 'Fazer este giro'}</button>${G.demo ? `<button class="ico" data-acao="tudo" aria-label="Mostrar o resto do passo" title="Mostrar o resto do passo">${ICO.play}</button>` : ''}</div>`;
     } else {
       V.seta(null);
       const ultimo = G.i === G.passos.length - 1;
+      const montado = ultimo && M.isSolved(G.s);
+      if (montado) V.destacar(null);
       lado.innerHTML = `<div class="pronto-c glass lente"><div class="selo">${ICO.check}</div>
-        ${ultimo ? `<h2>${esc(tituloFim())}</h2><p class="depois">${cores(p.depois || '')}</p><p>${esc(fimTexto())}</p>` : `<p class="depois">${cores(p.depois || 'Pronto!')}</p><p>Próximo: ${cores(G.passos[G.i + 1].titulo)}</p>`}
-        ${ultimo ? `<div style="display:grid;gap:8px;margin-top:16px">${botoesFim()}</div>` : ''}</div>`;
-      acoes.innerHTML = `<div class="ctrl glass lente"><button class="ico" data-acao="desfazer" aria-label="Voltar um giro">${ICO.voltar}</button>${ultimo ? '' : `<button class="btn lg" data-acao="proximo">Próximo passo ${ICO.seta}</button>`}</div>`;
+        ${ultimo ? `<h2>${esc(tituloFim())}</h2>${montado || !p.depois ? '' : `<p class="depois">${cores(p.depois)}</p>`}<p>${esc(fimTexto())}</p>` : `<p class="depois">${cores(p.depois || 'Pronto!')}</p><p>Próximo: ${cores(G.passos[G.i + 1].titulo)}</p>`}
+        ${ultimo ? `<div style="display:grid;gap:8px;margin-top:16px">${botoesFim()}</div><p style="margin-top:12px"><button class="link" data-acao="desfazer">Voltar um giro</button></p>` : ''}</div>`;
+      acoes.innerHTML = ultimo ? '' : `<div class="ctrl glass"><button class="ico" data-acao="desfazer" aria-label="Voltar um giro">${ICO.voltar}</button><button class="btn lg" data-acao="proximo">Próximo passo ${ICO.seta}</button></div>`;
       if (ultimo) terminouGuia();
     }
     vidro();
@@ -601,7 +603,7 @@
       const meta = G.meta, peca = G.peca;
       G = null;
       if (meta === 'peca') {
-        const rr = P.planejarPeca(t, peca);
+        const rr = P.voltarFrente(P.planejarPeca(t, peca));
         if (rr.jaPronta || M.pieceSolved(t, peca)) { toast('Essa peça já está no lugar.'); return ir('#resolver'); }
         return abrirGuia({ titulo: 'Resolver ' + M.nomePeca(peca), meta, peca, estado: t, passos: rr.passos, real: true });
       }
@@ -900,7 +902,7 @@
     const info = P.DESAFIOS.find((d) => d.id === id);
     const x = P.montarDesafio(id, o.seed || (Date.now() & 0x7fffffff));
     if (!x) { toast('Não consegui montar esse desafio agora. Tente de novo.'); return; }
-    let s = x.estado.slice(), giros = 0;
+    let s = x.estado.slice(), giros = 0, concluido = false;
     const alvo = x.alvo;
     const destaque = () => {
       if (x.meta.tipo === 'peca' || x.meta.tipo === 'petala') V.destacar([alvo], x.meta.tipo === 'peca' && !M.pieceSolved(s, alvo) ? [M.home(s, alvo)] : null);
@@ -909,7 +911,7 @@
     const corpo = o.dentro || el;
     corpo.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">${o.dentro ? '' : `<button class="ico" data-acao="voltar" aria-label="Voltar">${ICO.voltar}</button>`}<div><span class="rot">Desafio</span><h2 style="font-size:20px">${esc(info.titulo)}</h2></div></div>
       <div class="guia"><div class="slot-palco"></div><div>
-      <div class="passo-c glass"><p class="exp" style="margin-top:0">${cores(x.texto)}</p><p class="mut" style="font-size:13.5px;margin-top:8px">Dá para fazer em ${x.minimo} giros seguindo as lições. <span class="cont-giros"></span></p>
+      <div class="passo-c glass"><p class="exp" style="margin-top:0">${cores(x.texto)}</p><p class="mut" style="font-size:13.5px;margin-top:8px">Dá para fazer em ${x.minimo} giro${x.minimo > 1 ? 's' : ''} seguindo as lições (um giro duplo conta 2). <span class="cont-giros"></span></p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn sm" data-acao="resolucao">${ICO.livro} Ver a resolução</button><button class="btn sm sec" data-acao="reiniciar">${ICO.vista} Recomeçar</button></div><div class="ok-desafio"></div></div>
       <div class="slot-teclado"></div></div></div>`;
     const pal = palco({});
@@ -920,11 +922,12 @@
     V.vista(x.meta.tipo === 'peca' || x.meta.tipo === 'petala' ? 'auto' : 'cima');
     const conferir = () => {
       $('.cont-giros', corpo).textContent = giros ? `Você já fez ${giros}.` : '';
-      if (P.desafioOk(s, x.meta)) {
+      if (!concluido && P.desafioOk(s, x.meta)) {
+        concluido = true;
         const feitos = store.get('desafios', {});
         feitos[id] = (feitos[id] || 0) + 1;
         store.set('desafios', feitos);
-        $('.ok-desafio', corpo).innerHTML = `<div class="nota" style="background:var(--okbg);color:#06603a">${ICO.trofeu}<span><b>Conseguiu!</b> ${giros} giros${giros <= x.minimo ? ', igual ou melhor que o caminho das lições' : ''}.</span></div><button class="btn bloco" data-acao="outro" style="margin-top:10px">Outro desafio igual ${ICO.seta}</button>`;
+        $('.ok-desafio', corpo).innerHTML = `<div class="nota" style="background:var(--okbg);color:#06603a">${ICO.trofeu}<span><b>Conseguiu!</b> ${giros} giro${giros > 1 ? 's' : ''}${giros <= x.minimo ? ', igual ou melhor que o caminho das lições' : ''}.</span></div><button class="btn bloco" data-acao="outro" style="margin-top:10px">Outro desafio igual ${ICO.seta}</button>`;
         if (o.aoConcluir) o.aoConcluir();
       }
     };
@@ -934,7 +937,7 @@
       if (!b) return;
       const a = b.dataset.acao;
       if (a === 'voltar') return treinoDesafios(el);
-      if (a === 'reiniciar') { s = x.estado.slice(); giros = 0; V.definir(s); destaque(); conferir(); $('.ok-desafio', corpo).innerHTML = ''; }
+      if (a === 'reiniciar') { s = x.estado.slice(); giros = 0; concluido = false; V.definir(s); destaque(); conferir(); $('.ok-desafio', corpo).innerHTML = ''; }
       if (a === 'outro') abrirDesafio(id, el, o);
       if (a === 'resolucao') {
         const volta = o.voltar || (() => ir('#treino/desafios'));
