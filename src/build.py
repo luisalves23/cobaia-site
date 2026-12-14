@@ -54,6 +54,8 @@ DIAS = [
          desc="Um notebook velho de 64 GB vira a nuvem de fotos do iPhone: a instalação em 4 comandos, o app no iPhone e como liberar espaço com segurança."),
     dict(n=20, slug="tv", kw="TV", curto="A sua TV nunca mais vai travar",
          desc="O mega prompt pra colar em qualquer Claude e deixar a Smart TV leve de novo: apps escondidos desligados, cache limpo e tela inicial sem propaganda. Android TV, Google TV, Samsung e LG."),
+    dict(n=23, slug="muse", kw="MUSE", curto="Muse vs Claude: qual é o melhor?",
+         desc="Quando usar o Muse, a IA da Meta no WhatsApp, e quando usar o Claude: a regra rápida pra cada tarefa e os pedidos prontos pra testar os dois."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)
