@@ -1,14 +1,14 @@
 {
-  "name": "Cubo mágico: do zero ao avançado",
+  "name": "Cubo mágico: aprenda a montar do zero",
   "short_name": "Cubo",
-  "description": "Aprenda a resolver o cubo mágico com lições, cubo 3D, exercícios e resolvedor.",
+  "description": "Aprenda a montar o cubo mágico pelo método das camadas, com cada giro explicado pelas cores. A câmera lê o seu cubo e o app guia giro a giro.",
   "lang": "pt-BR",
   "start_url": "./#trilha",
   "scope": "./",
   "id": "./",
   "display": "standalone",
-  "background_color": "#16181c",
-  "theme_color": "#16181c",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
