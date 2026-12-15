@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-15
+- Guia do SM-P555M feito pra ir sozinho até o fim, sem pedir print nem voltar ao Luis: todo "me chame / mande print" virou instrução do que fazer. Desbloqueio OEM ausente agora segue em frente (o Odin decide: PASS ou FAIL sem estragar nada). Os FAIL do Odin (módulos 9 e 15) listam as causas comuns pela última linha do log (trava RMM, FRP, cabo, driver) e o que fazer em cada uma. "Deu erro" item 2 dá as duas saídas (caminho enxugado hoje, ou esperar 7 dias pela opção). Nome exato do arquivo do TWRP no módulo 8. Rodapé manda resolver pelo guia e pela IA antes do WhatsApp.
+
 ## 2026-12-14
 - `/cubo/` refeito do zero a pedido do Luis (substitui o app de 13/12; tema do próximo vídeo). Tema branco com o vidro líquido adaptado ao claro, fontes Archivo e JetBrains Mono do site, sem laranja na interface (laranja só nos adesivos do cubo). Três abas:
   - **Trilha**: 30 lições pelo método das camadas, em português simples e sem notação (giros com nome: "Direita sobe", "Topo para a esquerda"; a lição 3 cita que na internet a direita é R e o topo é U). Cada lição mistura texto, cubo 3D, giros com seta, treino de giros, quiz, demonstração de um passo real explicado giro a giro, desafio no cubo da tela e "fazer no meu cubo" pela câmera.
@@ -16,6 +19,7 @@
 - Dia 20 (TV): página `/tv/` com o guia do vídeo da TV travada. Mega prompt único que funciona em qualquer Claude (no Claude Code ele roda os comandos; no app ou site guia comando por comando) e se divide em Parte A (Android TV e Google TV pelo adb via Wi-Fi: backup e script de volta, desativar apps de fábrica com pm disable-user, pm trim-caches, animações 0.5x, Modo somente apps, medir antes e depois, desligar a depuração) e Parte B (Samsung e LG pelo menu, sem adb). Mesmos 8 passos do prompt mostrado no vídeo, com as travas de segurança do projeto original CleanYourTV (Gathin23/cleanyourtv), creditado na página. Capa provisória tirada do primeiro quadro do vídeo.
 
 ## 2026-12-09
+- Guia do SM-P555M: módulo 6 ganhou o passo 1, "o básico do PC" pra leigo (o que é driver, ADB, Odin e TWRP; o que é um caminho e como descobrir o de qualquer pasta; como mostrar a extensão dos arquivos; quando extrair e quando não; como abrir a janela preta na pasta certa; o truque de arrastar o arquivo pra janela pra colar o caminho). Os comandos de adb sideload do módulo 11 explicam o que fazer se o arquivo estiver em outra pasta ou com outro nome, e o módulo 8 aponta pro passo novo. Pedido do Luis: ensinar o porquê e como achar as coisas, sem depender do PC exato do comprador.
 - Guia do SM-P555M, módulos 8 e 9 reescritos pra iniciante total, a pedido do Luis: um clique por passo, o que aparece na tela em cada um e pra que serve cada arquivo. O módulo 8 agora tem 8 passos (pegar o Bifrost, baixar o firmware com o Bifrost em português e IMEI de 15 números, extrair o zip em C:\tab-a\firmware, TWRP, LineageOS, MindTheGapps, /e/OS, conferência da pasta). Explica que os .tar e .tar.md5 são "caixas lacradas" que vão inteiras pro Odin e não se extraem, e que o .enc4 do Bifrost pode ser ignorado. Módulo 9 com os mesmos 6 passos, mais detalhados.
 
 ## 2026-12-07
