@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-15
+- Guia do SM-P555M feito pra ir sozinho até o fim, sem pedir print nem voltar ao Luis: todo "me chame / mande print" virou instrução do que fazer. Desbloqueio OEM ausente agora segue em frente (o Odin decide: PASS ou FAIL sem estragar nada). Os FAIL do Odin (módulos 9 e 15) listam as causas comuns pela última linha do log (trava RMM, FRP, cabo, driver) e o que fazer em cada uma. "Deu erro" item 2 dá as duas saídas (caminho enxugado hoje, ou esperar 7 dias pela opção). Nome exato do arquivo do TWRP no módulo 8. Rodapé manda resolver pelo guia e pela IA antes do WhatsApp.
+
 ## 2026-12-14
 - `/cubo/` refeito do zero a pedido do Luis (substitui o app de 13/12; tema do próximo vídeo). Tema branco com o vidro líquido adaptado ao claro, fontes Archivo e JetBrains Mono do site, sem laranja na interface (laranja só nos adesivos do cubo). Três abas:
   - **Trilha**: 30 lições pelo método das camadas, em português simples e sem notação (giros com nome: "Direita sobe", "Topo para a esquerda"; a lição 3 cita que na internet a direita é R e o topo é U). Cada lição mistura texto, cubo 3D, giros com seta, treino de giros, quiz, demonstração de um passo real explicado giro a giro, desafio no cubo da tela e "fazer no meu cubo" pela câmera.
