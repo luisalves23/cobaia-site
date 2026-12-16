@@ -18,8 +18,8 @@
 .id-wrap input{margin-top:4px;accent-color:#e8e8e8}
 .id-wrap input:checked+.tx{opacity:.45;text-decoration:line-through}
 .tg{font-size:.72rem;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
-.tg.e{background:rgba(80,200,120,.18)}.tg.c{background:rgba(240,190,60,.2)}.tg.d{background:rgba(230,90,90,.18)}
-.tg.f,.tg.i,.tg.s,.tg.x,.tg.n{background:rgba(255,255,255,.08)}
+.tg.t-e{background:rgba(80,200,120,.18)}.tg.t-c{background:rgba(240,190,60,.2)}.tg.t-d{background:rgba(230,90,90,.18)}
+.tg.t-f,.tg.t-i,.tg.t-s,.tg.t-x,.tg.t-n{background:rgba(255,255,255,.08)}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 @media(max-width:560px){.id-wrap li{flex-direction:column}}
 </style>
@@ -28,49 +28,48 @@
 <main class="id-wrap">
 <h1>Ideias de vídeo</h1>
 <p class="s">Lista pra não esquecer. Marque o que já virou vídeo (fica salvo neste aparelho).</p>
-<div class="leg"><span class="tg e">Experimento real</span><span class="tg c">Precisa de cuidado</span><span class="tg d">Dor, ainda não experimento</span><span class="tg f">Cenário ou formato</span><span class="tg i">Informativo</span><span class="tg s">Série</span><span class="tg x">Experimento do canal</span></div>
+<div class="leg"><span class="tg t-e">Experimento real</span><span class="tg t-c">Precisa de cuidado</span><span class="tg t-d">Dor, ainda não experimento</span><span class="tg t-f">Cenário ou formato</span><span class="tg t-i">Informativo</span><span class="tg t-s">Série</span><span class="tg t-x">Experimento do canal</span></div>
 <h2>Temas virais (16/12)</h2>
 <p class="s">Cuidado: nutricionistas e Muse só com linguagem segura, sem prometer resultado. Bets pede história real e indicar ajuda profissional. Dívida, emprego e procrastinação viram vídeo quando um caso real for escolhido pra testar.</p>
 <ul>
-<li><label><input type="checkbox" data-k="b1"><span class="tx">Pessoas estão endividadas</span></label><span class="tg d">Dor, ainda não experimento</span></li>
-<li><label><input type="checkbox" data-k="b2"><span class="tx">Querem arrumar emprego ou ser promovidas</span></label><span class="tg d">Dor, ainda não experimento</span></li>
-<li><label><input type="checkbox" data-k="b3"><span class="tx">Querem economizar nas compras do mercado</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b4"><span class="tx">Querem parar de procrastinar</span></label><span class="tg d">Dor, ainda não experimento</span></li>
-<li><label><input type="checkbox" data-k="b5"><span class="tx">Otimizar meu tempo (trabalho 12h/dia: como toco o Cobaia?)</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b6"><span class="tx">Claude acabou de matar os nutricionistas</span></label><span class="tg c">Precisa de cuidado</span></li>
-<li><label><input type="checkbox" data-k="b7"><span class="tx">Claude destrói minhas ideias ruins</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b8"><span class="tx">Transformar ambientes com o Claude sem comprar móvel novo</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b9"><span class="tx">Programei férias com minha família, e o Claude programou uma melhor pela metade do preço. Agora sim o pobre viaja!</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b10"><span class="tx">Usar o Muse pra me ajudar a investir</span></label><span class="tg c">Precisa de cuidado</span></li>
-<li><label><input type="checkbox" data-k="b11"><span class="tx">Claude me ajuda a comprar o material escolar da minha filha muito mais barato!</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b12"><span class="tx">Bets! O que o Claude pode fazer pra salvar sua família desse vício</span></label><span class="tg c">Precisa de cuidado</span></li>
-<li><label><input type="checkbox" data-k="b13"><span class="tx">Claude acabou de matar design de interiores (montar móveis pra casas pequenas)</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b14"><span class="tx">Criei uma IA que procura uma casa melhor e mais barata pra mim todos os dias</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="b15"><span class="tx">Alexa (Echo Dot) como assistente<br><small style="opacity:.7">Colocar o Claude no Echo Dot com o repo echo-dot-assist (troca o software de um Echo Dot 2 ou 3 e liga ao Home Assistant; o Claude responde se o agente de conversa usar a API da Anthropic). Exige PC Linux, 1 a 2 dias e há risco de brickar. De lado por enquanto.</small></span></label><span class="tg c">Precisa de cuidado</span></li>
+<li><label><input type="checkbox" data-k="b1"><span class="tx">Pessoas estão endividadas</span></label><span class="tg t-d">Dor, ainda não experimento</span></li>
+<li><label><input type="checkbox" data-k="b2"><span class="tx">Querem arrumar emprego ou ser promovidas</span></label><span class="tg t-d">Dor, ainda não experimento</span></li>
+<li><label><input type="checkbox" data-k="b3"><span class="tx">Querem economizar nas compras do mercado<br><small style="opacity:.7"><b>Vídeo do mercado (prioridade, precisa aparecer):</b> ir ao mercado com a esposa e encher 2 carrinhos com o mesmo limite de R$ 200. Carrinho 1: o que o Luis compra no dia a dia. Carrinho 2: o que o Claude montou com os mesmos R$ 200, bem mais cheio (compra da semana ou do mês). Mostrar a diferença lado a lado: quem não usa IA nem pro básico da vida está perdendo dinheiro. Tese: a IA também resolve problema básico, não é só app e site.</small></span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b4"><span class="tx">Querem parar de procrastinar</span></label><span class="tg t-d">Dor, ainda não experimento</span></li>
+<li><label><input type="checkbox" data-k="b5"><span class="tx">Otimizar meu tempo (trabalho 12h/dia: como toco o Cobaia?)</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b6"><span class="tx">Claude acabou de matar os nutricionistas</span></label><span class="tg t-c">Precisa de cuidado</span></li>
+<li><label><input type="checkbox" data-k="b7"><span class="tx">Claude destrói minhas ideias ruins<br><small style="opacity:.7">Deixar pra mais frente: o Luis precisa lapidar melhor a ideia.</small></span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b8"><span class="tx">Transformar ambientes com o Claude sem comprar móvel novo</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b9"><span class="tx">Programei férias com minha família, e o Claude programou uma melhor pela metade do preço. Agora sim o pobre viaja!</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b10"><span class="tx">Usar o Muse pra me ajudar a investir</span></label><span class="tg t-c">Precisa de cuidado</span></li>
+<li><label><input type="checkbox" data-k="b11"><span class="tx">Claude me ajuda a comprar o material escolar da minha filha muito mais barato!</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b12"><span class="tx">Bets! O que o Claude pode fazer pra salvar sua família desse vício</span></label><span class="tg t-c">Precisa de cuidado</span></li>
+<li><label><input type="checkbox" data-k="b13"><span class="tx">Claude acabou de matar design de interiores (montar móveis pra casas pequenas)</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b14"><span class="tx">Criei uma IA que procura uma casa melhor e mais barata pra mim todos os dias</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="b15"><span class="tx">Alexa (Echo Dot) como assistente<br><small style="opacity:.7">Colocar o Claude no Echo Dot com o repo echo-dot-assist (troca o software de um Echo Dot 2 ou 3 e liga ao Home Assistant; o Claude responde se o agente de conversa usar a API da Anthropic). Exige PC Linux, 1 a 2 dias e há risco de brickar. De lado por enquanto.</small></span></label><span class="tg t-c">Precisa de cuidado</span></li>
 </ul>
 <p class="s" style="margin-top:14px"><b>40,8 milhões de brasileiros</b> entre 15 e 64 anos estão em situação de analfabetismo funcional (<a href="https://acaoeducativa.org.br/wp-content/uploads/2025/11/Relatorio-INAF-Brasil-2024-Alfabetismo-do-analogico-ao-digital_compressed.pdf#page=21" target="_blank" rel="noopener">Inaf 2024</a>). Regra de linguagem: falar do jeito que qualquer pessoa entende.</p>
 <h2>Primeira lista</h2>
 <ul>
-<li><label><input type="checkbox" data-k="a1"><span class="tx">Guia Notebook Ressuscitado por dentro</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a2"><span class="tx">Notebook do lado do portal</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a3"><span class="tx">Notebook ressuscitado no banco de trás do Uber</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a4"><span class="tx">“MacBook vermelho” na praça de alimentação</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a5"><span class="tx">Melhorar o PC bom do meu pai com o mesmo site</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a6"><span class="tx">Precisa pagar o Claude Code?</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a7"><span class="tx">Da ideia ao jogo/app sem saber programar</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a8"><span class="tx">Como criar uma IA usando o Claude</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a9"><span class="tx">Claude trabalhando no notebook dentro do carro</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a10"><span class="tx">Entregar o PC ressuscitado na porta do seguidor</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a11"><span class="tx">Formato recorrente gravando do notebook ressuscitado</span></label><span class="tg f">Cenário ou formato</span></li>
-<li><label><input type="checkbox" data-k="a12"><span class="tx">Como o Cristiano Ronaldo usa IA para melhorar a performance</span></label><span class="tg i">Informativo</span></li>
-<li><label><input type="checkbox" data-k="a13"><span class="tx">O sistema operacional mais subestimado pelos brasileiros</span></label><span class="tg i">Informativo</span></li>
-<li><label><input type="checkbox" data-k="a14"><span class="tx">Fazer minha própria IA e suas limitações</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a15"><span class="tx">Claude me ensinar violão</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a16"><span class="tx">Conteúdo fora da bolha / Trial Reels</span></label><span class="tg x">Experimento do canal</span></li>
-<li><label><input type="checkbox" data-k="a17"><span class="tx">ISO pronta no pendrive</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a18"><span class="tx">Site “qual Linux pro meu PC”</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a19"><span class="tx">Limpar o iPhone da minha esposa sem apagar nenhuma foto</span></label><span class="tg e">Experimento real</span></li>
-<li><label><input type="checkbox" data-k="a20"><span class="tx">Série de vídeos durante a semana da promoção</span></label><span class="tg s">Série</span></li>
+<li><label><input type="checkbox" data-k="a1"><span class="tx">Guia Notebook Ressuscitado por dentro</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a2"><span class="tx">Notebook do lado do portal</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a3"><span class="tx">Notebook ressuscitado no banco de trás do Uber</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a4"><span class="tx">“MacBook vermelho” na praça de alimentação</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a5"><span class="tx">Melhorar o PC bom do meu pai com o mesmo site</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a6"><span class="tx">Precisa pagar o Claude Code?<br><small style="opacity:.7">Luis ainda não entendeu bem o tema, não gostou como está. Detalhar depois.</small></span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a7"><span class="tx">Da ideia ao jogo/app sem saber programar</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a8"><span class="tx">Como criar uma IA usando o Claude</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a9"><span class="tx">Claude trabalhando no notebook dentro do carro</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a10"><span class="tx">Entregar o PC ressuscitado na porta do seguidor</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a11"><span class="tx">Formato recorrente gravando do notebook ressuscitado</span></label><span class="tg t-f">Cenário ou formato</span></li>
+<li><label><input type="checkbox" data-k="a12"><span class="tx">Como o Cristiano Ronaldo usa IA para melhorar a performance</span></label><span class="tg t-i">Informativo</span></li>
+<li><label><input type="checkbox" data-k="a13"><span class="tx">O sistema operacional mais subestimado pelos brasileiros</span></label><span class="tg t-i">Informativo</span></li>
+<li><label><input type="checkbox" data-k="a14"><span class="tx">Fazer minha própria IA e suas limitações</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a16"><span class="tx">Conteúdo fora da bolha / Trial Reels</span></label><span class="tg t-x">Experimento do canal</span></li>
+<li><label><input type="checkbox" data-k="a17"><span class="tx">ISO pronta no pendrive</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a18"><span class="tx">Site “qual Linux pro meu PC”</span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a19"><span class="tx">Limpar o iPhone da minha esposa sem apagar nenhuma foto<br><small style="opacity:.7">Precisa de tempo: o Luis vai desenvolver um app e instalar no computador velho que ele ressuscitou, que vira um tipo de iCloud grátis e eterno. Ideia: mostrar o iPhone da esposa lotado e liberar espaço sem apagar nenhuma foto. O PC serve um site na rede de casa; o iPhone faz upload das fotos, o site compacta e salva tudo no HD. Galeria no site com qualidade menor; pra baixar, escolhe a qualidade original ou com limite (ex.: 70%) na hora do upload.</small></span></label><span class="tg t-e">Experimento real</span></li>
+<li><label><input type="checkbox" data-k="a20"><span class="tx">Série de vídeos durante a semana da promoção</span></label><span class="tg t-s">Série</span></li>
 </ul>
 </main>
 <script>
