@@ -1,7 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-16
-- Página `/ideias/` (sem indexar) com as 20 ideias da primeira lista e os 15 temas virais novos do Luis, cada um com etiqueta (experimento real, precisa de cuidado, dor ainda não experimento, cenário ou formato, informativo, série). Dá pra marcar o que já virou vídeo (salvo no aparelho). A ideia da Alexa (Echo Dot) entrou sem detalhes.
+- Página `/ideias/` (sem indexar) com as 20 ideias da primeira lista e os 15 temas virais novos do Luis, cada um com etiqueta (experimento real, precisa de cuidado, dor ainda não experimento, cenário ou formato, informativo, série). Dá pra marcar o que já virou vídeo (salvo no aparelho). A ideia da Alexa (Echo Dot) entrou com a nota do repo echo-dot-assist e a etiqueta precisa de cuidado.
 
 ## 2026-12-15
 - Guia do SM-P555M feito pra ir sozinho até o fim, sem pedir print nem voltar ao Luis: todo "me chame / mande print" virou instrução do que fazer. Desbloqueio OEM ausente agora segue em frente (o Odin decide: PASS ou FAIL sem estragar nada). Os FAIL do Odin (módulos 9 e 15) listam as causas comuns pela última linha do log (trava RMM, FRP, cabo, driver) e o que fazer em cada uma. "Deu erro" item 2 dá as duas saídas (caminho enxugado hoje, ou esperar 7 dias pela opção). Nome exato do arquivo do TWRP no módulo 8. Rodapé manda resolver pelo guia e pela IA antes do WhatsApp.
