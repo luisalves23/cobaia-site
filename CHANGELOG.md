@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-16 (publicação)
+- `/ideias/` não abria em cobaia.dev.br porque os PRs 66 a 70 foram só para a `main`; o Cloudflare publica da branch `claude/project-thread-kivilz`. Branch atualizada (merge da `main`, sem force) e deploy confirmado (Workers Builds com sucesso). Regra de publicação anotada no `CLAUDE.md`.
+
 ## 2026-12-16 (ideias, contexto 3)
 - `/ideias/`: removida "Da ideia ao jogo/app sem saber programar"; contexto novo em "Como toco o Cobaia trabalhando 12 h" (gravado com rosto), "criar/fazer minha própria IA" (pesquisa antes) e "Férias pela metade do preço" (teste real com orçamento baixo). Trava mantida.
 
