@@ -56,6 +56,8 @@ DIAS = [
          desc="O mega prompt pra colar em qualquer Claude e deixar a Smart TV leve de novo: apps escondidos desligados, cache limpo e tela inicial sem propaganda. Android TV, Google TV, Samsung e LG."),
     dict(n=23, slug="muse", kw="MUSE", curto="Muse vs Claude: qual é o melhor?",
          desc="Quando usar o Muse, a IA da Meta no WhatsApp, e quando usar o Claude: a regra rápida pra cada tarefa e os pedidos prontos pra testar os dois."),
+    dict(n=24, slug="viagem", kw="VIAGEM", curto="Férias pra 3 por menos de R$ 1.000",
+         desc="O prompt que fez o Claude achar 3 viagens pra 3 pessoas com gasolina, pedágio e hospedagem dentro de R$ 1.000, as contas de cada uma e como fazer saindo da sua cidade."),
 ]
 TOTAL = 30
 DESTAQUE = 6  # dia em destaque no topo da página principal (o vídeo que viralizou)
