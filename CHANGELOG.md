@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-16 (ideias, trava)
+- `/ideias/` agora abre numa tela de bloqueio com teclado numérico estilo iPhone (senha de 4 dígitos, que o Luis tem). Nada da página existe no HTML antes de destravar: o conteúdo vai cifrado (AES-GCM, chave PBKDF2) e só é decifrado no navegador com a senha certa. Gerador em `src/ideias-build.mjs` (`IDEIAS_PIN=... node src/ideias-build.mjs <fonte.html> ideias/index.html`; `--decrypt` recupera a fonte). A fonte em texto puro não fica no repositório, que é público. Senha de 4 dígitos segura só contra curioso: quem baixar o arquivo e tentar as 10.000 combinações consegue abrir.
+
 ## 2026-12-16 (ideias)
 - `/ideias/`: removida a ideia do violão; contexto do vídeo do mercado (2 carrinhos de R$ 200, o Luis aparece), do iPhone da esposa (PC ressuscitado como iCloud grátis, precisa de tempo), do Claude Code grátis vs pago (detalhar depois) e de destruir ideias ruins (mais pra frente). Legenda do topo corrigida (as classes das etiquetas colidiam com o `site.css`).
 
