@@ -21,6 +21,7 @@ const items = [
   ['dia19', 'DIA 19/30', 'O MEU PRÓPRIO <span>ICLOUD</span> NUM NOTEBOOK VELHO', 'ICLOUD'],
   ['dia20', 'DIA 20/30', 'A SUA TV NUNCA MAIS VAI <span>TRAVAR</span>', 'TV'],
   ['dia23', 'DIA 23/30', 'MUSE OU CLAUDE: <span>QUAL USAR?</span>', 'MUSE'],
+  ['dia24', 'DIA 24/30', 'FÉRIAS PRA 3 POR <span>MENOS DE R$ 1.000</span>', 'VIAGEM'],
   ['hub', 'PROJETO 30 DIAS', '30 DIAS, <span>30 EXPERIMENTOS</span> COM CLAUDE', null],
 ];
 const css = `@font-face{font-family:Anton;src:url(${A}fonts/anton-latin-400-normal.woff2)}@font-face{font-family:M;font-weight:700;src:url(${A}fonts/jetbrains-mono-latin-700-normal.woff2)}@font-face{font-family:S;font-style:italic;src:url(${A}fonts/instrument-serif-latin-400-italic.woff2)}

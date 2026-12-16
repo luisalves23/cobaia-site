@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-16 (Dia 24, VIAGEM)
+- Página `/viagem/` (Dia 24, férias pra 3 pessoas por menos de R$ 1.000): as 3 opções do vídeo (Capitólio R$ 971, Búzios R$ 888, Ubatuba R$ 944), o prompt das 3 viagens, o que conferir antes de reservar, as contas de cada número e as fontes. Capa `assets/img/capa-dia24.jpg`, prévia de DM `assets/og/dia24.png`, card e palavra VIAGEM em `/30-dias/`.
+- Teste do prompt (Art. 2 R3): só a frase do vídeo ("Tenho R$ 1.000. Planeja uma viagem pra 3 pessoas e me surpreende.") faz o Claude montar um plano genérico e perguntar a cidade, sem as 3 opções. Com cidade, datas, "3 destinos com tudo incluso (gasolina, pedágio e hospedagem)", hospedagem real com nota e "deixa o melhor pro final", ele volta com 3 destinos e a conta de cada um. A DM e a página usam essa versão, que começa com a frase do vídeo. Os preços de hospedagem que ele traz podem ser estimados quando o site não abre com datas: a página manda conferir no anúncio.
+
 ## 2026-12-16 (publicação)
 - `/ideias/` não abria em cobaia.dev.br porque os PRs 66 a 70 foram só para a `main`; o Cloudflare publica da branch `claude/project-thread-kivilz`. Branch atualizada (merge da `main`, sem force) e deploy confirmado (Workers Builds com sucesso). Regra de publicação anotada no `CLAUDE.md`.
 
