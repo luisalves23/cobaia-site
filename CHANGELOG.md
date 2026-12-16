@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-16 (ideias)
+- `/ideias/`: removida a ideia do violão; contexto do vídeo do mercado (2 carrinhos de R$ 200, o Luis aparece), do iPhone da esposa (PC ressuscitado como iCloud grátis, precisa de tempo), do Claude Code grátis vs pago (detalhar depois) e de destruir ideias ruins (mais pra frente). Legenda do topo corrigida (as classes das etiquetas colidiam com o `site.css`).
+
 ## 2026-12-16
 - Página `/ideias/` (sem indexar) com as 20 ideias da primeira lista e os 15 temas virais novos do Luis, cada um com etiqueta (experimento real, precisa de cuidado, dor ainda não experimento, cenário ou formato, informativo, série). Dá pra marcar o que já virou vídeo (salvo no aparelho). A ideia da Alexa (Echo Dot) entrou com a nota do repo echo-dot-assist e a etiqueta precisa de cuidado.
 
