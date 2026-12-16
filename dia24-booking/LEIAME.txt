@@ -1,0 +1,6 @@
+Chalés Fernando (Ubatuba) — anúncio no Booking: https://www.booking.com/hotel/br/chales-fernando.pt-br.html
+Baixado em 16/12/2026.
+01-06: as 6 primeiras fotos da galeria do anúncio (1280x900 máx. do CDN do Booking; saem 506x900 ou 675x900, verticais). Sem pessoas.
+07: print da página no celular (390x844, escala 3x).
+08: print longo no celular (até as notas; cortei antes dos nomes e fotos de hóspedes).
+Fotos são do anúncio (direitos da propriedade/Booking): usar como tela do app mostrando a reserva real, não como imagem solta do lugar.
