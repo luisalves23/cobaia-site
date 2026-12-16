@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-16 (ideias, contexto 3)
+- `/ideias/`: removida "Da ideia ao jogo/app sem saber programar"; contexto novo em "Como toco o Cobaia trabalhando 12 h" (gravado com rosto), "criar/fazer minha própria IA" (pesquisa antes) e "Férias pela metade do preço" (teste real com orçamento baixo). Trava mantida.
+
 ## 2026-12-16 (ideias, trava)
 - `/ideias/` agora abre numa tela de bloqueio com teclado numérico estilo iPhone (senha de 4 dígitos, que o Luis tem). Nada da página existe no HTML antes de destravar: o conteúdo vai cifrado (AES-GCM, chave PBKDF2) e só é decifrado no navegador com a senha certa. Gerador em `src/ideias-build.mjs` (`IDEIAS_PIN=... node src/ideias-build.mjs <fonte.html> ideias/index.html`; `--decrypt` recupera a fonte). A fonte em texto puro não fica no repositório, que é público. Senha de 4 dígitos segura só contra curioso: quem baixar o arquivo e tentar as 10.000 combinações consegue abrir.
 
