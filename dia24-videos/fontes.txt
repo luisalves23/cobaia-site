@@ -1,0 +1,51 @@
+VÍDEOS REAIS DO DIA 24 — fontes e licenças
+Baixados em 16/12/2026. Todos são vídeo (nenhuma foto), do lugar exato, filmados por pessoas no local.
+Tratamento: H.264, largura máx. 1920, sem áudio, até 20 s, CRF 23 (CRF 26/27 nos maiores, para o total caber em ~150 MB).
+Conferi os quadros de cada trecho: sem rosto em destaque, sem biquíni em close, sem marca d'água e sem texto na tela.
+
+LICENÇAS
+- YouTube "Creative Commons Attribution license (reuse allowed)" = CC BY 3.0. Uso livre, inclusive comercial, com crédito ao autor.
+  Crédito sugerido na legenda/descrição: "Imagens: <autor> (YouTube, CC BY)".
+- Pexels: Licença Pexels (uso livre, sem crédito obrigatório).
+
+formato: arquivo | lugar | trecho usado do original | URL | autor | licença
+
+CAPITÓLIO (MG)
+capitolio-01-canion-drone.mp4 | Cânions de Furnas, drone descendo no cânion | 2:28–2:43 | https://www.youtube.com/watch?v=Ie6tDEMez6g | Skyline Drone | CC BY 3.0
+capitolio-02-lago-furnas-drone.mp4 | Lago de Furnas, vista aérea | 0:36–0:50 | https://www.youtube.com/watch?v=Ie6tDEMez6g | Skyline Drone | CC BY 3.0
+capitolio-03-canion-lancha.mp4 | Cânions de Furnas vistos da lancha | 0:22–0:36 | https://www.youtube.com/watch?v=gTilgG4rb6A | Explorer Spirit | CC BY 3.0
+capitolio-04-cachoeira.mp4 | Cachoeira dentro dos cânions | 0:43–0:51 | https://www.youtube.com/watch?v=gTilgG4rb6A | Explorer Spirit | CC BY 3.0
+capitolio-05-mirante-canion.mp4 | Mirante dos Cânions, rio verde lá embaixo | 1:07–1:20 | https://www.youtube.com/watch?v=gTilgG4rb6A | Explorer Spirit | CC BY 3.0
+capitolio-06-por-do-sol-lago.mp4 | Pôr do sol no Lago de Furnas, da lancha | 0:53–0:59 | https://www.youtube.com/watch?v=gTilgG4rb6A | Explorer Spirit | CC BY 3.0
+capitolio-07-poco-verde-lanchas.mp4 | Poço verde com lanchas no cânion, visto de cima | 1:39–1:48 | https://www.youtube.com/watch?v=gTilgG4rb6A | Explorer Spirit | CC BY 3.0
+
+BÚZIOS (RJ)
+buzios-01-ferradura-entardecer.mp4 | Praia da Ferradura ao entardecer (pedalinhos, luzes acendendo) | 0:34–0:50 | https://www.youtube.com/watch?v=vI-fi6l32dM | Raul Silvestre | CC BY 3.0
+buzios-02-joao-fernandes-drone.mp4 | João Fernandes, drone sobre a enseada (dia nublado) | 2:40–2:58 | https://www.youtube.com/watch?v=Jse5RB7Wwec | Miguel J Oneto | CC BY 3.0
+buzios-03-orla-porto-da-barra-drone.mp4 | Orla de Búzios, píer do Porto da Barra (drone) | 4:28–4:46 | https://www.youtube.com/watch?v=xfDP7MMspks | Breno Sobrinho | CC BY 3.0
+buzios-04-ferradurinha-drone.mp4 | Praia da Ferradurinha, água turquesa (drone) | 1:09–1:24 | https://www.youtube.com/watch?v=2Ag1xaaNjSc | R. Vital | CC BY 3.0
+
+REGIÃO DOS LAGOS (RJ)
+lagos-01-arraial-barco-turquesa.mp4 | Arraial do Cabo, água turquesa vista do barco | 0:02–0:17 | https://www.youtube.com/watch?v=YAIdoHr0KIU | Felipe Senra | CC BY 3.0
+lagos-02-arraial-costao-turquesa.mp4 | Arraial do Cabo, costão e mar verde-azulado do barco | 0:41–0:56 | https://www.youtube.com/watch?v=xFCj8VURQnA | Thiago Ribeiro | CC BY 3.0
+lagos-03-arraial-pontal-atalaia-drone.mp4 | Arraial do Cabo, Prainhas do Pontal do Atalaia (drone, 720p) | 0:45–1:05 | https://www.youtube.com/watch?v=vTrc2Dok5LY | Boa Viagem | CC BY 3.0
+lagos-04-cabo-frio-praia-drone.mp4 | Cabo Frio, praia (drone, fim de tarde) | inteiro | https://www.pexels.com/video/a-beach-in-brazil-8314105/ | Carlos Eduardo de Meneses | Licença Pexels
+
+UBATUBA (SP)
+ubatuba-01-aerea-baia.mp4 | Ubatuba, vista aérea da baía (Praia Grande/Toninhas, nublado) | 0:10–0:25 | https://www.youtube.com/watch?v=pOH1V-qCU5Q | Gedan.Com | CC BY 3.0
+ubatuba-felix-01-drone-enseada.mp4 | Praia do Félix, drone sobre a enseada | 0:02–0:12 | https://www.youtube.com/watch?v=vrZiC2b_F30 | Cláudio Belli | CC BY 3.0
+ubatuba-felix-02-drone-praia.mp4 | Praia do Félix, ondas e areia (drone) | 0:15–0:22 | https://www.youtube.com/watch?v=vrZiC2b_F30 | Cláudio Belli | CC BY 3.0
+ubatuba-prumirim-01-ilha-drone.mp4 | Ilha do Prumirim, drone (720p, só 4,5 s limpos) | 0:12,5–0:17 | https://www.youtube.com/watch?v=0WXDcYhLkvM | Al BS (op) | CC BY 3.0
+ubatuba-02-saco-da-ribeira-drone.mp4 | Saco da Ribeira, marina e barcos (drone, de dia, nublado) | 0:00–0:16 | https://www.youtube.com/watch?v=SbFOqM3ST4o | Al BS (op) | CC BY 3.0
+ubatuba-03-nascer-do-sol-praia.mp4 | NASCER do sol numa praia de Ubatuba (não é pôr do sol; 720p) | 0:00–0:15 | https://www.youtube.com/watch?v=sRIuMVkoYEc | euroweld | CC BY 3.0
+ubatuba-04-mata-atlantica-drone.mp4 | Mata Atlântica na serra de Ubatuba (drone) | 0:20–0:35 | https://www.youtube.com/watch?v=rh52ow4ofYE | Coluna Drone | CC BY 3.0
+ubatuba-05-mata-ate-o-mar-drone.mp4 | Drone sobe pela mata e revela a baía de Ubatuba com ilhas | 3:20–3:35 | https://www.youtube.com/watch?v=rh52ow4ofYE | Coluna Drone | CC BY 3.0
+
+O QUE NÃO ACHEI LIMPO (licença livre + lugar exato)
+- Cachoeira do Prumirim: os únicos vídeos CC são vlogs com gente de biquíni e rosto em todo quadro. Falta.
+- Pôr do sol em Ubatuba / Saco da Ribeira: não existe em CC; entreguei nascer do sol (ubatuba-03) e Saco da Ribeira de dia (ubatuba-02).
+  Para não ter contradição fala x tela, a fala não pode dizer "pôr do sol em Ubatuba" sobre esses clipes.
+- Rejeitados por marca d'água fixa: Praia do Félix "Som da Natureza" (logo Olhar do Panda), Búzios de Drone 4K (@ph.machado),
+  Praia Grande Ubatuba (Drone Visual), Arraial Praia Grande (logo), João Fernandes alcon ph (logo).
+- Pexels/Pixabay: os resultados para Búzios/Ubatuba/Capitólio não trazem o lugar no título nem na descrição (Pexels não guarda local);
+  os "cânions" da Pexels são Itaimbezinho (RS/SC), não Capitólio. Só o de Cabo Frio cita o lugar.
